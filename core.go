@@ -241,10 +241,15 @@ func (c *core) call(ctx context.Context, id string, input any, options *CallOpti
 	}
 	for _, p := range op.Paths {
 		v, ok := options.Path[p.Name]
-		if !ok || validate(v, p.Schema, p.Schema) != nil {
+		checked := pathNumber(v, p.Schema)
+		if !ok || validate(checked, p.Schema, p.Schema) != nil {
 			return nil, invalid("INVALID_PATH", "Check the path fields in CallOptions.Path.")
 		}
-		encoded := url.PathEscape(fmt.Sprint(v))
+		text := fmt.Sprint(v)
+		if n, number := checked.(float64); number {
+			text = strconv.FormatFloat(n, 'f', -1, 64)
+		}
+		encoded := url.PathEscape(text)
 		if p.Name == "path" {
 			encoded = strings.ReplaceAll(encoded, "%2F", "/")
 		}
@@ -401,7 +406,7 @@ func readResponse(op operation, response *http.Response, raw []byte) (json.RawMe
 		if e != nil || body == nil {
 			return nil, &Error{Code: "INVALID_RESPONSE", Message: "AbuseZero's response couldn't be used.", Status: 502, Retryable: true}
 		}
-		if !(body["status"] == "skipped" && (op.ID == "evaluations.create" || op.ID == "evaluations.dry_run")) && validateResponse(body, op.Response) != nil {
+		if !(body["status"] == "skipped" && (op.ID == "evaluations.create" || op.ID == "evaluations.dry_run")) && validateResponse(body, op.Response, op.ID == "evaluations.create" || op.ID == "evaluations.dry_run") != nil {
 			return nil, &Error{Code: "INVALID_RESPONSE", Message: "AbuseZero's response couldn't be used.", Status: 502, Retryable: true}
 		}
 		if op.ID == "evaluations.create" || op.ID == "evaluations.dry_run" {
@@ -471,11 +476,55 @@ func readResponse(op operation, response *http.Response, raw []byte) (json.RawMe
 	docs, _ := detail["docs_url"].(string)
 	return nil, &Error{Code: code, Message: message, Status: status, RequestID: response.Header.Get("X-Request-ID"), Retryable: status != 401 && status != 403 && !(status >= 300 && status < 400) && (status == 429 || status == 502 || status == 503 || status == 504 || detail["retryable"] == true), DocsURL: docs}
 }
-func validate(v any, s, root map[string]any) error { return check(v, s, root, false, "") }
+
+// pathNumber lets a numeric path field be any Go integer or float, or a decimal string such as "3".
+func pathNumber(v any, schema map[string]any) any {
+	if t, _ := schema["type"].(string); t != "integer" && t != "number" {
+		return v
+	}
+	if text, ok := v.(string); ok {
+		if decimal.MatchString(text) {
+			if n, err := strconv.ParseFloat(text, 64); err == nil {
+				return n
+			}
+		}
+		return v
+	}
+	switch x := reflect.ValueOf(v); x.Kind() {
+	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+		return float64(x.Int())
+	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+		return float64(x.Uint())
+	case reflect.Float32, reflect.Float64:
+		return x.Float()
+	}
+	return v
+}
+
+var decimal = regexp.MustCompile(`^-?[0-9]{1,15}(\.[0-9]{1,15})?$`)
+
+func validate(v any, s, root map[string]any) error { return check(v, s, root, requestMode, "") }
+
+// checkMode says what a value is checked as: a request, a response, or an evaluation's response.
+type checkMode int
+
+const (
+	requestMode checkMode = iota
+	responseMode
+	evaluationMode
+)
 
 // Responses can gain new values for codes and enums within v1, so a response accepts an enum or fixed value it
-// doesn't know, except an object's type, and an object of a newer kind than a union's variants. Requests stay strict.
-func validateResponse(v any, s map[string]any) error { return check(v, s, s, true, "") }
+// doesn't know, except an object's type, and an object of a newer kind than a union's variants. A response that
+// lacks a field this version expects is still returned, and the field reads as its zero value; an evaluation's
+// response keeps every field it requires. Requests stay strict.
+func validateResponse(v any, s map[string]any, evaluation bool) error {
+	mode := responseMode
+	if evaluation {
+		mode = evaluationMode
+	}
+	return check(v, s, s, mode, "")
+}
 
 // resolve follows a schema's references within root.
 func resolve(s, root map[string]any) (map[string]any, bool) {
@@ -556,20 +605,21 @@ func newKind(v any, variants []any, root map[string]any) bool {
 	return false
 }
 
-func check(v any, s, root map[string]any, response bool, field string) error {
+func check(v any, s, root map[string]any, mode checkMode, field string) error {
+	response := mode != requestMode
 	fail := func() error { return errors.New("invalid value") }
 	if _, ok := s["$ref"].(string); ok {
 		target, ok := resolve(s, root)
 		if !ok {
 			return fail()
 		}
-		return check(v, target, root, response, field)
+		return check(v, target, root, mode, field)
 	}
 	for _, key := range []string{"anyOf", "oneOf"} {
 		if variants, ok := s[key].([]any); ok {
 			count := 0
 			for _, variant := range variants {
-				if check(v, variant.(map[string]any), root, response, field) == nil {
+				if check(v, variant.(map[string]any), root, mode, field) == nil {
 					count++
 				}
 			}
@@ -601,6 +651,7 @@ func check(v any, s, root map[string]any, response bool, field string) error {
 			case int, int64:
 				return true
 			}
+			return false
 		}
 		return true
 	}
@@ -637,6 +688,10 @@ func check(v any, s, root map[string]any, response bool, field string) error {
 		required, _ := s["required"].([]any)
 		for _, r := range required {
 			if _, ok := m[r.(string)]; !ok {
+				// A response may lack a field this version expects, for example one the API renamed since.
+				if mode == responseMode {
+					continue
+				}
 				// The contract lists a request field that has a default as required; a request may leave it out.
 				if p, ok := props[r.(string)].(map[string]any); ok && !response {
 					if p, ok = resolve(p, root); ok {
@@ -650,7 +705,7 @@ func check(v any, s, root map[string]any, response bool, field string) error {
 		}
 		for k, x := range m {
 			if pn, ok := s["propertyNames"].(map[string]any); ok {
-				if check(k, pn, root, response, "") != nil {
+				if check(k, pn, root, mode, "") != nil {
 					return fail()
 				}
 			}
@@ -662,7 +717,7 @@ func check(v any, s, root map[string]any, response bool, field string) error {
 				}
 			}
 			if c, ok := child.(map[string]any); ok {
-				if e := check(x, c, root, response, k); e != nil {
+				if e := check(x, c, root, mode, k); e != nil {
 					return e
 				}
 			}
@@ -692,7 +747,7 @@ func check(v any, s, root map[string]any, response bool, field string) error {
 		}
 		if child, ok := s["items"].(map[string]any); ok {
 			for _, x := range a {
-				if e := check(x, child, root, response, ""); e != nil {
+				if e := check(x, child, root, mode, ""); e != nil {
 					return e
 				}
 			}

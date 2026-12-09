@@ -4,7 +4,7 @@
 
 Prevent users from creating extra accounts to repeatedly claim your trials, free plans, credits, and other benefits.
 
-The AbuseZero Go SDK is the Go client for the [AbuseZero REST API](https://docs.abusezero.com/docs/api-reference). It has a method for every public server operation, retries transient failures within a fixed request budget, and lets you choose in advance what happens if AbuseZero can't be reached.
+The AbuseZero Go SDK is the Go client for the [AbuseZero REST API](https://docs.abusezero.com/docs/api-reference?utm_source=go&utm_medium=package). It has a method for every public server operation, retries transient failures within a fixed request budget, and lets you choose in advance what happens if AbuseZero can't be reached.
 
 ## Install the Go SDK
 
@@ -24,7 +24,7 @@ The SDK supports Go 1.26 and 1.27 and uses only the Go standard library. It's pr
 
 ## Create a Go SDK client
 
-Store your [secret key or restricted key](https://docs.abusezero.com/docs/keys-and-access#secret-and-restricted-keys) in `ABUSEZERO_SECRET_KEY` on your server. Create one client when your server starts, reuse it for every request, and call `Close` at shutdown.
+Store your [secret key or restricted key](https://docs.abusezero.com/docs/keys-and-access?utm_source=go&utm_medium=package#secret-and-restricted-keys) in `ABUSEZERO_SECRET_KEY` on your server. Create one client when your server starts, reuse it for every request, and call `Close` at shutdown.
 
 ```go
 func NewClient() (*abusezero.Client, error) {
@@ -36,19 +36,19 @@ func NewClient() (*abusezero.Client, error) {
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `Key` | `string` | One of `Key` or `AccessToken` | A secret key (`sk_…`) or restricted key (`rk_…`). [Publishable keys](https://docs.abusezero.com/docs/keys-and-access#publishable-key) are rejected. |
-| `AccessToken` | `string` | One of `Key` or `AccessToken` | An [OAuth](https://docs.abusezero.com/docs/keys-and-access#oauth) access token. Requires `Workspace`. |
-| `Workspace` | `string` | With `AccessToken` | The ID of the [workspace](https://docs.abusezero.com/docs/api-reference/workspaces) this OAuth connection works in. |
+| `Key` | `string` | One of `Key` or `AccessToken` | A secret key (`sk_…`) or restricted key (`rk_…`). [Publishable keys](https://docs.abusezero.com/docs/keys-and-access?utm_source=go&utm_medium=package#publishable-key) are rejected. |
+| `AccessToken` | `string` | One of `Key` or `AccessToken` | An [OAuth](https://docs.abusezero.com/docs/keys-and-access?utm_source=go&utm_medium=package#oauth) access token. Requires `Workspace`. |
+| `Workspace` | `string` | With `AccessToken` | The ID of the [workspace](https://docs.abusezero.com/docs/api-reference/workspaces?utm_source=go&utm_medium=package) this OAuth connection works in. |
 | `Outage` | `"throw"`, `"allow"` or `"deny"` | No | What `Evaluate` returns when AbuseZero can't be reached. The default is `"throw"`. See [Outages](#outages). |
 | `BaseURL` | `string` | No | The API origin. The default is `https://api.abusezero.com`. A custom origin must use HTTPS; HTTP is accepted only on loopback, for local testing. |
 | `Transport` | `http.RoundTripper` | No | Sends every request through your own transport, for example through a proxy. It must honor context cancellation and verify TLS. |
-| `Agent` | `string` | No | The [`AbuseZero-Agent`](https://docs.abusezero.com/docs/api-reference/authentication#identify-your-agent) value your agent reports on each request. |
+| `Agent` | `string` | No | The [`AbuseZero-Agent`](https://docs.abusezero.com/docs/api-reference/authentication?utm_source=go&utm_medium=package#identify-your-agent) value your agent reports on each request. |
 
 `New` returns `CREDENTIAL_REQUIRED` for neither or both of `Key` and `AccessToken`, `INVALID_KEY` for a key that isn't a secret or restricted key, and `WORKSPACE_REQUIRED` for an access token without a workspace. See [Go SDK errors](#go-sdk-errors).
 
 ## Evaluate a claim and report the outcome
 
-Use a stable claim ID, and keep the same [idempotency key](https://docs.abusezero.com/docs/api-reference#idempotency) when you retry the same action.
+Use a stable claim ID, and keep the same [idempotency key](https://docs.abusezero.com/docs/api-reference?utm_source=go&utm_medium=package#idempotency) when you retry the same action.
 
 ```go
 package examples
@@ -91,11 +91,11 @@ func EvaluateAndGrant(ctx context.Context, client *abusezero.Client, claimID, em
 }
 ```
 
-Call this helper from your authenticated handler with your own stored claim ID, the authenticated user's email and a transactional grant function. The grant function must be idempotent for that claim ID. The helper [reports the outcome](https://docs.abusezero.com/docs/concepts/outcomes) `granted` only after the grant function succeeds. If reporting fails afterward, retry with the same claim ID and idempotency keys. On `deny`, don't grant the benefit.
+Call this helper from your authenticated handler with your own stored claim ID, the authenticated user's email and a transactional grant function. The grant function must be idempotent for that claim ID. The helper [reports the outcome](https://docs.abusezero.com/docs/concepts/outcomes?utm_source=go&utm_medium=package) `granted` only after the grant function succeeds. If reporting fails afterward, retry with the same claim ID and idempotency keys. On `deny`, don't grant the benefit.
 
 ### Results
 
-[`Evaluate`](https://docs.abusezero.com/docs/api-reference/evaluations#create-an-evaluation) returns a `map[string]any` in one of three shapes. Check `status` first, then `source`.
+[`Evaluate`](https://docs.abusezero.com/docs/api-reference/evaluations?utm_source=go&utm_medium=package#create-an-evaluation) returns a `map[string]any` in one of three shapes. Check `status` first, then `source`.
 
 | Shape | Fields | Meaning |
 |---|---|---|
@@ -103,7 +103,7 @@ Call this helper from your authenticated handler with your own stored claim ID, 
 | Skipped | `source: "abusezero"`, `status: "skipped"`, `reason` | The workspace couldn't run the evaluation, so there's no `result`. |
 | Local outage | `source: "local_outage"`, `claim_id`, `result`, `error` | AbuseZero couldn't be reached. `result` is your `Outage` setting, and `error` holds the code, message and status behind it. |
 
-A skipped evaluation is neither allow nor deny. Handle it as its own branch, even when its [skip reason](https://docs.abusezero.com/docs/api-reference/evaluations#skipped-evaluations) is new to your application. Your `Outage` setting never applies to a skip. `risk`, `reason` and `outcome` are described in [Evaluations](https://docs.abusezero.com/docs/concepts/evaluations).
+A skipped evaluation is neither allow nor deny. Handle it as its own branch, even when its [skip reason](https://docs.abusezero.com/docs/api-reference/evaluations?utm_source=go&utm_medium=package#skipped-evaluations) is new to your application. Your `Outage` setting never applies to a skip. `risk`, `reason` and `outcome` are described in [Evaluations](https://docs.abusezero.com/docs/concepts/evaluations?utm_source=go&utm_medium=package).
 
 ## Outages
 
@@ -113,7 +113,7 @@ Set `Outage` to `throw`, `allow` or `deny`. With `throw`, `Evaluate` returns the
 
 Calls make at most three attempts. Network errors, retryable API errors and HTTP 429, 502, 503 and 504 may be retried, and `Retry-After` sets the minimum wait. Every attempt sends the same serialized input and the same idempotency key.
 
-The whole call, waits included, has one request budget: 1.8 seconds for `Evaluate` and 5 seconds for every other method, `DryRunEvaluation` included. An `Events` long poll adds 5 seconds to its requested wait. AbuseZero's own [time limits](https://docs.abusezero.com/docs/api-reference#time-limits) can be shorter. When the budget runs out, the call returns `DEADLINE_EXCEEDED`.
+The whole call, waits included, has one request budget: 1.8 seconds for `Evaluate` and 5 seconds for every other method, `DryRunEvaluation` included. An `Events` long poll adds 5 seconds to its requested wait. AbuseZero's own [time limits](https://docs.abusezero.com/docs/api-reference?utm_source=go&utm_medium=package#time-limits) can be shorter. When the budget runs out, the call returns `DEADLINE_EXCEEDED`.
 
 Every method takes a `context.Context`. Cancel it to stop an in-flight call; the method then returns `context.Canceled`.
 
@@ -121,7 +121,7 @@ Every method takes a `context.Context`. Cancel it to stop an in-flight call; the
 
 Every public server operation has a method, and [`API.md`](API.md) lists them all. Pass the operation's body or query fields in the input value, and its path fields in `CallOptions.Path`. Mutations require `CallOptions.IdempotencyKey`.
 
-List methods accept `Cursor` and `Limit` where the operation has them. Process each page's `Data`, then pass its `NextCursor` to the same method until it's null. Keep [IDs and cursors](https://docs.abusezero.com/docs/api-reference#pagination) as strings.
+List methods accept `Cursor` and `Limit` where the operation has them. Process each page's `Data`, then pass its `NextCursor` to the same method until it's null. Keep [IDs and cursors](https://docs.abusezero.com/docs/api-reference?utm_source=go&utm_medium=package#pagination) as strings.
 
 ```go
 func EachEvaluation(ctx context.Context, client *abusezero.Client, handle func(abusezero.EvaluationsListResponseDataItem)) error {
@@ -149,7 +149,7 @@ func EachEvaluation(ctx context.Context, client *abusezero.Client, handle func(a
 
 Response structs type the fields whose shape is fixed. Every other field, including some documented ones such as an outcome report's `state`, stays in `Extra` as raw JSON. Decode one with `encoding/json`, for example `json.Unmarshal(report.Extra["state"], &state)`. `Evaluate` and `DryRunEvaluation` return `map[string]any`.
 
-Within `v1`, responses can gain new fields and new values for codes and enums. The SDK returns them unchanged, so handle a value your code doesn't recognize as a generic case.
+Within `v1`, responses can gain new fields and new values for codes and enums. The SDK returns them unchanged, so handle a value your code doesn't recognize as a generic case. If a response is missing a field this version of the SDK knows, you still get the response, and that field has its zero value. `Evaluate` and `DryRunEvaluation` are stricter: they treat a response with a missing field as `INVALID_RESPONSE`.
 
 ## Credentials and public reads
 
@@ -164,13 +164,13 @@ func ReadPricing(ctx context.Context) (abusezero.PublicPricingResponse, error) {
 		return abusezero.PublicPricingResponse{}, err
 	}
 	defer public.Close()
-	return public.Pricing(ctx, map[string]any{}, nil)
+	return public.Pricing(ctx, abusezero.PublicPricingInput{}, nil)
 }
 ```
 
 ## Verify webhooks
 
-Verify the [signature](https://docs.abusezero.com/docs/api-reference/webhook-events#signatures) over the original request bytes before you read the event.
+Verify the [signature](https://docs.abusezero.com/docs/api-reference/webhook-events?utm_source=go&utm_medium=package#signatures) over the original request bytes before you read the event.
 
 ```go
 // Pass the raw request bytes and the original request headers.
@@ -186,13 +186,13 @@ Pass the timestamp tolerance explicitly, as shown with `300*time.Second`. Verifi
 
 `IncomingRequest` takes the HTTP method, absolute URL and headers of the request your server received. It removes credential headers and returns the value for the evaluation's `Request`. It doesn't infer a trusted client IP. Send the IP your trusted proxy configuration reports in the evaluation's `Context`, as `abusezero.Some[any](map[string]any{"ip": ip})`.
 
-`CreatePhoneHash` requires an E.164 phone number. `CreateCustomIdentifier` requires a [custom identifier](https://docs.abusezero.com/docs/concepts/custom-identifiers)'s registered key and its value. Keep the hash secret and `key_version` the same across applications that should recognize the same identifier. `CreatePhoneHash` returns the value for `Identifiers.PhoneHash`; send `Identifiers.PhoneVerified` with it. `CreateCustomIdentifier` returns an item for `Identifiers.Custom`.
+`CreatePhoneHash` requires an E.164 phone number. `CreateCustomIdentifier` requires a [custom identifier](https://docs.abusezero.com/docs/concepts/custom-identifiers?utm_source=go&utm_medium=package)'s registered key and its value. Keep the hash secret and `key_version` the same across applications that should recognize the same identifier. `CreatePhoneHash` returns the value for `Identifiers.PhoneHash`; send `Identifiers.PhoneVerified` with it. `CreateCustomIdentifier` returns an item for `Identifiers.Custom`.
 
 The helpers return the types `Evaluate` takes. For `DryRunEvaluation`, convert the request and phone hash, such as `abusezero.EvaluationsDryRunInputRequest(request)`, and build each custom identifier from its `Key` and its converted `ValueHash`.
 
 ## Browser protection
 
-Load the [standalone browser script](https://docs.abusezero.com/docs/tools/browser-sdk#standalone-browser-script) on your page and pass its device token to your server. Send the token unchanged as `Identifiers.DeviceToken` in the evaluation input. The Go SDK is the only package to install. [`examples/frameworks.md`](examples/frameworks.md) shows a Go HTTP handler that sends the incoming request, the client IP and the device token.
+Load the [standalone browser script](https://docs.abusezero.com/docs/tools/browser-sdk?utm_source=go&utm_medium=package#standalone-browser-script) on your page and pass its device token to your server. Send the token unchanged as `Identifiers.DeviceToken` in the evaluation input. The Go SDK is the only package to install. [`examples/frameworks.md`](examples/frameworks.md) shows a Go HTTP handler that sends the incoming request, the client IP and the device token.
 
 ## Transport and TLS
 
@@ -207,9 +207,9 @@ Failed calls return an error. Use `errors.As` with `*abusezero.Error` to read it
 | `Code` | The error code, such as `CURSOR_INVALID`. |
 | `Message` | What to do next, written for a developer. |
 | `Status` | The HTTP status. Errors the SDK raises before sending use `422`, or `403` for `OAUTH_REQUIRED`. `INVALID_RESPONSE` uses `502`, and `0` means no response arrived. |
-| `RequestID` | The [`X-Request-ID`](https://docs.abusezero.com/docs/api-reference#request-ids) of the failed request, when there is one. Include it when you contact support. |
+| `RequestID` | The [`X-Request-ID`](https://docs.abusezero.com/docs/api-reference?utm_source=go&utm_medium=package#request-ids) of the failed request, when there is one. Include it when you contact support. |
 | `Retryable` | `true` when the same call, with the same idempotency key, can succeed. |
-| `DocsURL` | The [error code reference](https://docs.abusezero.com/docs/api-reference/errors)'s section for this error, when AbuseZero sent one. |
+| `DocsURL` | The [error code reference](https://docs.abusezero.com/docs/api-reference/errors?utm_source=go&utm_medium=package)'s section for this error, when AbuseZero sent one. |
 
 ```go
 func CreateBenefit(ctx context.Context, client *abusezero.Client, input abusezero.BenefitsCreateInput) error {
@@ -222,7 +222,7 @@ func CreateBenefit(ctx context.Context, client *abusezero.Client, input abusezer
 }
 ```
 
-A canceled context returns `context.Canceled`, and `VerifyWebhook` returns a plain error. REST API error codes are listed in [REST API errors](https://docs.abusezero.com/docs/api-reference/errors), and how to fix the common ones in [Troubleshooting](https://docs.abusezero.com/docs/troubleshooting). The SDK adds these, raised before a request is sent or when a response can't be used:
+A canceled context returns `context.Canceled`, and `VerifyWebhook` returns a plain error. REST API error codes are listed in [REST API errors](https://docs.abusezero.com/docs/api-reference/errors?utm_source=go&utm_medium=package), and how to fix the common ones in [Troubleshooting](https://docs.abusezero.com/docs/troubleshooting?utm_source=go&utm_medium=package). The SDK adds these, raised before a request is sent or when a response can't be used:
 
 | Code | Meaning |
 |---|---|
@@ -244,3 +244,15 @@ A canceled context returns `context.Canceled`, and `VerifyWebhook` returns a pla
 | `TRANSPORT_ERROR` | AbuseZero couldn't be reached, or the response didn't arrive complete. Retry with the same idempotency key. |
 | `INVALID_RESPONSE` | AbuseZero's response couldn't be used. Retry with the same idempotency key before acting on the claim. |
 | `HTTP_ERROR` | AbuseZero answered with an HTTP error or a redirect that has no error code. Check `Status`. |
+
+## Upgrade to v0.2.0
+
+Money fields work in every supported currency. Amounts are in the currency's smallest unit, so `5000` is 50.00, and every response with an amount includes its `currency`. `BuyCredits` and `SetAutoReload` take `Amount` in place of `AmountDollars`, and `StartOnboarding` takes `CreditPackAmount`, in US cents, in place of `CreditPackDollars`. Invoices return `Total`, `AmountPaid`, `AmountDue` and `AmountRefunded`. See the [AbuseZero REST API reference](https://docs.abusezero.com/docs/api-reference?utm_source=go&utm_medium=package) for every field.
+
+`SetLowCreditAlert` is removed, and so are auto-reload's `MonthlyCapDollars`, `Capped` and `SpentThisMonthDollars`.
+
+`SkippedEvaluations`, `GetReferralLink`, `ListReferrals` and `ChangeCurrency` are new. `CreateWebhookEndpoint` returns the endpoint's signing secret once, as `Secret`.
+
+A response that arrives without a field is now returned with that field at its zero value, instead of `INVALID_RESPONSE`. `Evaluate` and `DryRunEvaluation` still need complete responses.
+
+v0.1.0 is retracted, because its pricing, billing and agent onboarding calls fail against the current API.

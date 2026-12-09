@@ -65,6 +65,7 @@ Pass input fields in the request object and path fields separately. Public metho
 | `Evaluations()` | `GET /v1/evaluations` | — | Optional | Authenticated |
 | `Evaluate()` | `POST /v1/evaluations` | — | Required | Authenticated |
 | `EvaluationFilters()` | `GET /v1/evaluation-filters` | — | Optional | Authenticated |
+| `SkippedEvaluations()` | `GET /v1/skipped-evaluations` | — | Optional | Authenticated |
 | `GetEvaluation()` | `GET /v1/evaluations/{id}` | id | Optional | Authenticated |
 | `EvaluationGraph()` | `GET /v1/evaluations/{id}/graph` | id | Optional | Authenticated |
 | `EvaluationEvidence()` | `GET /v1/evaluations/{id}/evidence` | id | Optional | Authenticated |
@@ -152,6 +153,8 @@ Pass input fields in the request object and path fields separately. Public metho
 | `Usage()` | `GET /v1/billing/usage` | — | Optional | Authenticated |
 | `CreditHistory()` | `GET /v1/billing/credit-history` | — | Optional | Authenticated |
 | `DailyUsage()` | `GET /v1/billing/daily-usage` | — | Optional | Authenticated |
+| `GetReferralLink()` | `GET /v1/billing/referral-link` | — | Optional | Authenticated |
+| `ListReferrals()` | `GET /v1/billing/referrals` | — | Optional | Authenticated |
 | `EnterprisePlans()` | `GET /v1/billing/enterprise-plans` | — | Optional | Authenticated |
 | `PreviewEnterprisePlanCode()` | `POST /v1/billing/enterprise-plan-codes/preview` | — | Optional | Authenticated |
 | `UpcomingCharge()` | `GET /v1/billing/upcoming-charge` | — | Optional | Authenticated |
@@ -161,9 +164,9 @@ Pass input fields in the request object and path fields separately. Public metho
 | `UpdateBillingDetails()` | `PUT /v1/billing/details` | — | Required | Authenticated |
 | `GetPayment()` | `GET /v1/billing/payments/{id}` | id | Optional | Authenticated |
 | `QuotePlanChange()` | `POST /v1/billing/quotes` | — | Optional | Authenticated |
-| `SetLowCreditAlert()` | `PUT /v1/billing/low-credit-alert` | — | Required | Authenticated |
 | `ChooseWhatStaysActive()` | `POST /v1/billing/over-limit` | — | Required | Authenticated |
 | `SetAutoReload()` | `PUT /v1/billing/auto-reload` | — | Required | Authenticated |
+| `ChangeCurrency()` | `POST /v1/billing/currency` | — | Required | Authenticated |
 | `BuyCredits()` | `POST /v1/billing/credit-purchases` | — | Required | Authenticated |
 | `RetryCreditPurchase()` | `POST /v1/billing/credit-purchases/{id}/retry` | id | Required | Authenticated |
 | `ConfirmPlanChange()` | `POST /v1/billing/quotes/{id}/confirm` | id | Required | Authenticated |
