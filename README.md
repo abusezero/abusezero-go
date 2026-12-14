@@ -155,6 +155,8 @@ Within `v1`, responses can gain new fields and new values for codes and enums. T
 
 Use `AccessToken` and `Workspace` for OAuth. Management operations need an OAuth access token; an API key alone can't run them. The selected workspace and the approving member's permissions still apply.
 
+A client prints as `<AbuseZero>`, and `encoding/json` encodes it as `{}`, so its key or access token never shows in logs.
+
 `NewPublic` creates a client for the public operations, such as pricing. It sends no credentials.
 
 ```go
@@ -244,6 +246,22 @@ A canceled context returns `context.Canceled`, and `VerifyWebhook` returns a pla
 | `TRANSPORT_ERROR` | AbuseZero couldn't be reached, or the response didn't arrive complete. Retry with the same idempotency key. |
 | `INVALID_RESPONSE` | AbuseZero's response couldn't be used. Retry with the same idempotency key before acting on the claim. |
 | `HTTP_ERROR` | AbuseZero answered with an HTTP error or a redirect that has no error code. Check `Status`. |
+
+## Upgrade to v0.3.0
+
+Run `go get github.com/abusezero/abusezero-go@v0.3.0`.
+
+`SetAutoReload` takes `UsagePercent` in place of `Threshold`: auto-reload runs each time the workspace uses this percentage of its credits. Pass `75`, `80` or `90`, such as `abusezero.Some[any](80)`. Left out, it's `75` when you turn auto-reload on, and stays as set while it's on. `Usage` and `SetAutoReload` return `UsagePercent` in place of `Threshold`. See [auto-reload](https://docs.abusezero.com/docs/api-reference/billing?utm_source=go&utm_medium=package#set-up-or-change-auto-reload).
+
+Clients print as `<AbuseZero>`, and `String` and `GoString` return the same, so a key or access token never shows in logs.
+
+An item of a known kind in a response, such as a lookup match, is now checked against that kind's fields, like the rest of the response. A field that doesn't match its type, pattern or range is `INVALID_RESPONSE`.
+
+`GetEvaluation` and `EvaluationEvidence` can now say `expired` in `Inputs`, once your workspace's evidence retention has removed what the evaluation received. See [inputs](https://docs.abusezero.com/docs/api-reference/evaluations?utm_source=go&utm_medium=package#inputs).
+
+`PriceQuote`, `StartOnboarding` and `OnboardingStatus` return `AgentSetupBonusCredits`, `CreditHistory` has the `agent_setup_bonus` activity, `PreviewEnterprisePlanCode` returns the plan's `EndsAt`, and `UpdateWorkspaceSettings` accepts a name of up to 80 characters.
+
+v0.2.0 is retracted, because its `SetAutoReload` fails against the current API. v0.1.0 stays retracted.
 
 ## Upgrade to v0.2.0
 

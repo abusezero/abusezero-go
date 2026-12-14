@@ -221,6 +221,13 @@ func newCore(o Options, public bool) (*core, error) {
 
 // Close releases idle connections. Call it when your server shuts down.
 func (c *core) Close() { c.http.CloseIdleConnections() }
+
+// Format prints every client as <AbuseZero> for every verb, so a key or token never shows in logs or debug output.
+func (c *core) Format(f fmt.State, _ rune) { io.WriteString(f, "<AbuseZero>") }
+
+// String and GoString print <AbuseZero> for callers that ask for them directly.
+func (c *core) String() string   { return "<AbuseZero>" }
+func (c *core) GoString() string { return "<AbuseZero>" }
 func (c *core) call(ctx context.Context, id string, input any, options *CallOptions) (json.RawMessage, error) {
 	op, exists := operations[id]
 	if !exists || op.Public != c.public {
@@ -514,10 +521,13 @@ const (
 	evaluationMode
 )
 
-// Responses can gain new values for codes and enums within v1, so a response accepts an enum or fixed value it
-// doesn't know, except an object's type, and an object of a newer kind than a union's variants. A response that
-// lacks a field this version expects is still returned, and the field reads as its zero value; an evaluation's
-// response keeps every field it requires. Requests stay strict.
+// Responses can gain new fields and new values for codes, enums and fixed fields within v1, so a response accepts a
+// value it doesn't know and an object of a newer kind than a union's variants, but never an object type that isn't
+// the object's own. A union's variants are told apart by the fields every variant fixes, such as a lookup match's
+// kind, so a known kind keeps its fields' types; an object no variant can check is returned as it arrived. A response
+// that lacks a field this version expects, its object type included, is still returned, and the field reads as its
+// zero value; the fields that arrive keep their types, patterns and ranges. An evaluation's response keeps every field
+// it requires. Requests stay strict.
 func validateResponse(v any, s map[string]any, evaluation bool) error {
 	mode := responseMode
 	if evaluation {
@@ -548,61 +558,105 @@ func resolve(s, root map[string]any) (map[string]any, bool) {
 	return nil, false
 }
 
-// newKind reports whether v is an object of a kind no variant of the union describes: every variant fixes the same
-// discriminator, such as a lookup match's kind, v's value for it is a string none of them fixes, and v's object
-// type is the one they share.
-func newKind(v any, variants []any, root map[string]any) bool {
-	m, ok := v.(map[string]any)
-	if !ok || len(variants) == 0 {
-		return false
-	}
-	var shared map[string]map[string]bool
+// selectors returns each variant's fixed values and the fields every variant of a union fixes, such as an object's
+// type and a lookup match's kind. A union whose variants aren't all objects with fields has none.
+func selectors(variants []any, root map[string]any) ([]map[string]any, []string) {
+	var fixed []map[string]any
 	for _, variant := range variants {
 		vs, ok := variant.(map[string]any)
 		if !ok {
-			return false
+			return nil, nil
 		}
 		if vs, ok = resolve(vs, root); !ok {
-			return false
+			return nil, nil
 		}
-		props, _ := vs["properties"].(map[string]any)
-		fixed := map[string]string{}
+		props, ok := vs["properties"].(map[string]any)
+		if !ok {
+			return nil, nil
+		}
+		values := map[string]any{}
 		for name, p := range props {
 			if ps, ok := p.(map[string]any); ok {
 				if ps, ok = resolve(ps, root); ok {
-					if c, ok := ps["const"].(string); ok {
-						fixed[name] = c
+					if c, ok := ps["const"]; ok {
+						values[name] = c
 					}
 				}
 			}
 		}
-		if shared == nil {
-			shared = map[string]map[string]bool{}
-			for name, c := range fixed {
-				shared[name] = map[string]bool{c: true}
+		fixed = append(fixed, values)
+	}
+	if len(fixed) == 0 {
+		return nil, nil
+	}
+	var keys []string
+	for name := range fixed[0] {
+		shared := true
+		for _, values := range fixed[1:] {
+			if _, ok := values[name]; !ok {
+				shared = false
 			}
-			continue
 		}
-		for name := range shared {
-			if c, ok := fixed[name]; ok {
-				shared[name][c] = true
-			} else {
-				delete(shared, name)
-			}
+		if shared {
+			keys = append(keys, name)
 		}
 	}
-	if types, ok := shared["object"]; ok && len(types) == 1 {
-		object, _ := m["object"].(string)
-		if !types[object] {
+	return fixed, keys
+}
+
+// candidates returns the variants whose fixed selector values match the ones m carries. A missing selector rules
+// nothing out.
+func candidates(m map[string]any, fixed []map[string]any, keys []string) []int {
+	var out []int
+	for i, values := range fixed {
+		selected := true
+		for _, name := range keys {
+			if value, ok := m[name]; ok && !reflect.DeepEqual(value, values[name]) {
+				selected = false
+			}
+		}
+		if selected {
+			out = append(out, i)
+		}
+	}
+	return out
+}
+
+// newKind reports whether v is an object no variant of the union can check, returned as it arrived: a new kind, where
+// a field every variant fixes, such as a lookup match's kind, carries a string none of them fixes, or one whose
+// missing selectors leave more than one variant. An object type that arrives must still be one the variants fix.
+func newKind(v any, variants []any, root map[string]any) bool {
+	m, ok := v.(map[string]any)
+	if !ok {
+		return false
+	}
+	fixed, keys := selectors(variants, root)
+	if len(keys) == 0 {
+		return false
+	}
+	known := func(name string, value any) bool {
+		for _, values := range fixed {
+			if reflect.DeepEqual(values[name], value) {
+				return true
+			}
+		}
+		return false
+	}
+	missing := false
+	for _, name := range keys {
+		value, has := m[name]
+		if !has {
+			missing = true
+		} else if name == "object" && !known(name, value) {
 			return false
 		}
 	}
-	for name, values := range shared {
-		if value, ok := m[name].(string); ok && name != "object" && !values[value] {
+	for _, name := range keys {
+		if value, ok := m[name].(string); ok && name != "object" && !known(name, value) {
 			return true
 		}
 	}
-	return false
+	return missing && len(candidates(m, fixed, keys)) > 1
 }
 
 func check(v any, s, root map[string]any, mode checkMode, field string) error {
@@ -617,9 +671,22 @@ func check(v any, s, root map[string]any, mode checkMode, field string) error {
 	}
 	for _, key := range []string{"anyOf", "oneOf"} {
 		if variants, ok := s[key].([]any); ok {
+			// In a response, a variant is a candidate only when the fields every variant fixes match it.
+			allowed := map[int]bool{}
+			for i := range variants {
+				allowed[i] = true
+			}
+			if m, isObject := v.(map[string]any); response && isObject {
+				if fixed, keys := selectors(variants, root); len(keys) > 0 {
+					allowed = map[int]bool{}
+					for _, i := range candidates(m, fixed, keys) {
+						allowed[i] = true
+					}
+				}
+			}
 			count := 0
-			for _, variant := range variants {
-				if check(v, variant.(map[string]any), root, mode, field) == nil {
+			for i, variant := range variants {
+				if allowed[i] && check(v, variant.(map[string]any), root, mode, field) == nil {
 					count++
 				}
 			}
@@ -712,6 +779,9 @@ func check(v any, s, root map[string]any, mode checkMode, field string) error {
 			child, exists := props[k]
 			if !exists {
 				child = s["additionalProperties"]
+				if child == false && response {
+					continue
+				}
 				if child == false {
 					return fail()
 				}

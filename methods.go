@@ -266,17 +266,18 @@ func (v *PublicPricingQuoteResponseBreakdown) UnmarshalJSON(b []byte) error {
 }
 
 type PublicPricingQuoteResponse struct {
-	Object       string                              `json:"object"`
-	Plan         string                              `json:"plan"`
-	Interval     any                                 `json:"interval"`
-	Currency     string                              `json:"currency"`
-	Currencies   []string                            `json:"currencies"`
-	Amount       int64                               `json:"amount"`
-	Credits      int64                               `json:"credits"`
-	BonusCredits int64                               `json:"bonus_credits"`
-	TotalCredits int64                               `json:"total_credits"`
-	Breakdown    PublicPricingQuoteResponseBreakdown `json:"breakdown"`
-	Extra        map[string]json.RawMessage          `json:"-"`
+	Object                 string                              `json:"object"`
+	Plan                   string                              `json:"plan"`
+	Interval               any                                 `json:"interval"`
+	Currency               string                              `json:"currency"`
+	Currencies             []string                            `json:"currencies"`
+	Amount                 int64                               `json:"amount"`
+	Credits                int64                               `json:"credits"`
+	BonusCredits           int64                               `json:"bonus_credits"`
+	TotalCredits           int64                               `json:"total_credits"`
+	AgentSetupBonusCredits int64                               `json:"agent_setup_bonus_credits"`
+	Breakdown              PublicPricingQuoteResponseBreakdown `json:"breakdown"`
+	Extra                  map[string]json.RawMessage          `json:"-"`
 }
 
 func (v PublicPricingQuoteResponse) MarshalJSON() ([]byte, error) {
@@ -285,7 +286,7 @@ func (v PublicPricingQuoteResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *PublicPricingQuoteResponse) UnmarshalJSON(b []byte) error {
 	type plain PublicPricingQuoteResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "plan", "interval", "currency", "currencies", "amount", "credits", "bonus_credits", "total_credits", "breakdown"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "plan", "interval", "currency", "currencies", "amount", "credits", "bonus_credits", "total_credits", "agent_setup_bonus_credits", "breakdown"})
 }
 
 type PublicDocsInput struct {
@@ -1277,18 +1278,19 @@ func (v *PublicOnboardingStartInput) UnmarshalJSON(b []byte) error {
 }
 
 type PublicOnboardingStartResponse struct {
-	Object           string                     `json:"object"`
-	ID               string                     `json:"id"`
-	ApprovalURL      string                     `json:"approval_url"`
-	Secret           string                     `json:"secret"`
-	ExpiresAt        string                     `json:"expires_at"`
-	WorkspaceName    string                     `json:"workspace_name"`
-	Plan             string                     `json:"plan"`
-	Interval         any                        `json:"interval"`
-	Currency         string                     `json:"currency"`
-	CreditPackAmount any                        `json:"credit_pack_amount"`
-	Amount           int64                      `json:"amount"`
-	Extra            map[string]json.RawMessage `json:"-"`
+	Object                 string                     `json:"object"`
+	ID                     string                     `json:"id"`
+	ApprovalURL            string                     `json:"approval_url"`
+	Secret                 string                     `json:"secret"`
+	ExpiresAt              string                     `json:"expires_at"`
+	WorkspaceName          string                     `json:"workspace_name"`
+	Plan                   string                     `json:"plan"`
+	Interval               any                        `json:"interval"`
+	Currency               string                     `json:"currency"`
+	CreditPackAmount       any                        `json:"credit_pack_amount"`
+	Amount                 int64                      `json:"amount"`
+	AgentSetupBonusCredits int64                      `json:"agent_setup_bonus_credits"`
+	Extra                  map[string]json.RawMessage `json:"-"`
 }
 
 func (v PublicOnboardingStartResponse) MarshalJSON() ([]byte, error) {
@@ -1297,7 +1299,7 @@ func (v PublicOnboardingStartResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *PublicOnboardingStartResponse) UnmarshalJSON(b []byte) error {
 	type plain PublicOnboardingStartResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "approval_url", "secret", "expires_at", "workspace_name", "plan", "interval", "currency", "credit_pack_amount", "amount"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "approval_url", "secret", "expires_at", "workspace_name", "plan", "interval", "currency", "credit_pack_amount", "amount", "agent_setup_bonus_credits"})
 }
 
 type PublicOnboardingStatusInput struct {
@@ -1332,13 +1334,14 @@ func (v *PublicOnboardingStatusResponseSignInVariant0) UnmarshalJSON(b []byte) e
 }
 
 type PublicOnboardingStatusResponse struct {
-	Object    string                     `json:"object"`
-	ID        string                     `json:"id"`
-	Status    string                     `json:"status"`
-	ExpiresAt string                     `json:"expires_at"`
-	Workspace any                        `json:"workspace"`
-	SignIn    any                        `json:"sign_in"`
-	Extra     map[string]json.RawMessage `json:"-"`
+	Object                 string                     `json:"object"`
+	ID                     string                     `json:"id"`
+	Status                 string                     `json:"status"`
+	ExpiresAt              string                     `json:"expires_at"`
+	Workspace              any                        `json:"workspace"`
+	AgentSetupBonusCredits any                        `json:"agent_setup_bonus_credits"`
+	SignIn                 any                        `json:"sign_in"`
+	Extra                  map[string]json.RawMessage `json:"-"`
 }
 
 func (v PublicOnboardingStatusResponse) MarshalJSON() ([]byte, error) {
@@ -1347,7 +1350,7 @@ func (v PublicOnboardingStatusResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *PublicOnboardingStatusResponse) UnmarshalJSON(b []byte) error {
 	type plain PublicOnboardingStatusResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "status", "expires_at", "workspace", "sign_in"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "status", "expires_at", "workspace", "agent_setup_bonus_credits", "sign_in"})
 }
 
 type WorkspacesListResponseDataItem struct {
@@ -7509,7 +7512,7 @@ func (v *BillingUsageResponseUsage) UnmarshalJSON(b []byte) error {
 
 type BillingUsageResponseAutoReload struct {
 	Enabled          bool                       `json:"enabled"`
-	Threshold        any                        `json:"threshold"`
+	UsagePercent     any                        `json:"usage_percent"`
 	Amount           any                        `json:"amount"`
 	Currency         any                        `json:"currency"`
 	CreditsPerReload any                        `json:"credits_per_reload"`
@@ -7522,7 +7525,7 @@ func (v BillingUsageResponseAutoReload) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingUsageResponseAutoReload) UnmarshalJSON(b []byte) error {
 	type plain BillingUsageResponseAutoReload
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"enabled", "threshold", "amount", "currency", "credits_per_reload"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"enabled", "usage_percent", "amount", "currency", "credits_per_reload"})
 }
 
 type BillingUsageResponse struct {
@@ -7800,6 +7803,7 @@ type BillingCodesPreviewResponsePlan struct {
 	Concurrency       any                        `json:"concurrency"`
 	RetentionDays     any                        `json:"retention_days"`
 	DurationMonths    any                        `json:"duration_months"`
+	EndsAt            any                        `json:"ends_at"`
 	Extra             map[string]json.RawMessage `json:"-"`
 }
 
@@ -7809,7 +7813,7 @@ func (v BillingCodesPreviewResponsePlan) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingCodesPreviewResponsePlan) UnmarshalJSON(b []byte) error {
 	type plain BillingCodesPreviewResponsePlan
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"name", "description", "credits", "credit_cadence", "credit_expiry", "credit_expiry_days", "team_seats", "protected_benefits", "custom_policies", "rate", "burst", "concurrency", "retention_days", "duration_months"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"name", "description", "credits", "credit_cadence", "credit_expiry", "credit_expiry_days", "team_seats", "protected_benefits", "custom_policies", "rate", "burst", "concurrency", "retention_days", "duration_months", "ends_at"})
 }
 
 type BillingCodesPreviewResponse struct {
@@ -8266,11 +8270,11 @@ func (v *BillingOverLimitChooseResponse) UnmarshalJSON(b []byte) error {
 }
 
 type BillingAutoReloadUpdateInput struct {
-	Enabled   bool                       `json:"enabled"`
-	Threshold any                        `json:"threshold"`
-	Amount    any                        `json:"amount"`
-	Currency  Optional[string]           `json:"currency,omitzero"`
-	Extra     map[string]json.RawMessage `json:"-"`
+	Enabled      bool                       `json:"enabled"`
+	UsagePercent Optional[any]              `json:"usage_percent,omitzero"`
+	Amount       any                        `json:"amount"`
+	Currency     Optional[string]           `json:"currency,omitzero"`
+	Extra        map[string]json.RawMessage `json:"-"`
 }
 
 func (v BillingAutoReloadUpdateInput) MarshalJSON() ([]byte, error) {
@@ -8279,13 +8283,13 @@ func (v BillingAutoReloadUpdateInput) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingAutoReloadUpdateInput) UnmarshalJSON(b []byte) error {
 	type plain BillingAutoReloadUpdateInput
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"enabled", "threshold", "amount", "currency"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"enabled", "usage_percent", "amount", "currency"})
 }
 
 type BillingAutoReloadUpdateResponse struct {
 	Object           string                     `json:"object"`
 	Enabled          bool                       `json:"enabled"`
-	Threshold        any                        `json:"threshold"`
+	UsagePercent     any                        `json:"usage_percent"`
 	Amount           any                        `json:"amount"`
 	Currency         any                        `json:"currency"`
 	CreditsPerReload any                        `json:"credits_per_reload"`
@@ -8298,7 +8302,7 @@ func (v BillingAutoReloadUpdateResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingAutoReloadUpdateResponse) UnmarshalJSON(b []byte) error {
 	type plain BillingAutoReloadUpdateResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "enabled", "threshold", "amount", "currency", "credits_per_reload"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "enabled", "usage_percent", "amount", "currency", "credits_per_reload"})
 }
 
 type BillingCurrencyChangeInput struct {
@@ -9788,7 +9792,7 @@ func (c *Client) GetEvaluation(ctx context.Context, input map[string]any, option
 	return result, err
 }
 
-// EvaluationGraph calls GET /v1/evaluations/{id}/graph. Read the earlier claims linked to an evaluation.
+// EvaluationGraph calls GET /v1/evaluations/{id}/graph. Read the other claims linked to an evaluation.
 func (c *Client) EvaluationGraph(ctx context.Context, input map[string]any, options *CallOptions) (EvaluationsGraphResponse, error) {
 	var result EvaluationsGraphResponse
 	data, err := c.call(ctx, "evaluations.graph", input, options)
