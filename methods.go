@@ -1820,7 +1820,7 @@ func (v *MachineClientsCreateInput) UnmarshalJSON(b []byte) error {
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"name", "scopes"})
 }
 
-type MachineClientsCreateResponseMemberVariant0 struct {
+type MachineClientsCreateResponseResultVariant0MemberVariant0 struct {
 	Name   any                        `json:"name"`
 	Email  any                        `json:"email"`
 	Role   any                        `json:"role"`
@@ -1829,16 +1829,16 @@ type MachineClientsCreateResponseMemberVariant0 struct {
 	Extra  map[string]json.RawMessage `json:"-"`
 }
 
-func (v MachineClientsCreateResponseMemberVariant0) MarshalJSON() ([]byte, error) {
-	type plain MachineClientsCreateResponseMemberVariant0
+func (v MachineClientsCreateResponseResultVariant0MemberVariant0) MarshalJSON() ([]byte, error) {
+	type plain MachineClientsCreateResponseResultVariant0MemberVariant0
 	return marshalExtras(plain(v), v.Extra)
 }
-func (v *MachineClientsCreateResponseMemberVariant0) UnmarshalJSON(b []byte) error {
-	type plain MachineClientsCreateResponseMemberVariant0
+func (v *MachineClientsCreateResponseResultVariant0MemberVariant0) UnmarshalJSON(b []byte) error {
+	type plain MachineClientsCreateResponseResultVariant0MemberVariant0
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"name", "email", "role", "you", "former"})
 }
 
-type MachineClientsCreateResponse struct {
+type MachineClientsCreateResponseResultVariant0 struct {
 	Object        string                     `json:"object"`
 	ID            any                        `json:"id"`
 	Name          string                     `json:"name"`
@@ -1846,10 +1846,32 @@ type MachineClientsCreateResponse struct {
 	Member        any                        `json:"member"`
 	CreatedAt     any                        `json:"created_at"`
 	LastUsedAt    any                        `json:"last_used_at"`
-	Secret        string                     `json:"secret"`
+	Secret        Optional[string]           `json:"secret,omitzero"`
 	TokenEndpoint string                     `json:"token_endpoint"`
 	Audience      string                     `json:"audience"`
 	Extra         map[string]json.RawMessage `json:"-"`
+}
+
+func (v MachineClientsCreateResponseResultVariant0) MarshalJSON() ([]byte, error) {
+	type plain MachineClientsCreateResponseResultVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *MachineClientsCreateResponseResultVariant0) UnmarshalJSON(b []byte) error {
+	type plain MachineClientsCreateResponseResultVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "name", "scopes", "member", "created_at", "last_used_at", "secret", "token_endpoint", "audience"})
+}
+
+type MachineClientsCreateResponse struct {
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Action      string                     `json:"action"`
+	Summary     string                     `json:"summary"`
+	Status      string                     `json:"status"`
+	ApprovalURL any                        `json:"approval_url"`
+	ExpiresAt   any                        `json:"expires_at"`
+	CompletedAt any                        `json:"completed_at"`
+	Result      any                        `json:"result"`
+	Extra       map[string]json.RawMessage `json:"-"`
 }
 
 func (v MachineClientsCreateResponse) MarshalJSON() ([]byte, error) {
@@ -1858,14 +1880,36 @@ func (v MachineClientsCreateResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *MachineClientsCreateResponse) UnmarshalJSON(b []byte) error {
 	type plain MachineClientsCreateResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "name", "scopes", "member", "created_at", "last_used_at", "secret", "token_endpoint", "audience"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "action", "summary", "status", "approval_url", "expires_at", "completed_at", "result"})
+}
+
+type MachineClientsRotateSecretResponseResultVariant0 struct {
+	Object string                     `json:"object"`
+	ID     any                        `json:"id"`
+	Secret Optional[string]           `json:"secret,omitzero"`
+	Extra  map[string]json.RawMessage `json:"-"`
+}
+
+func (v MachineClientsRotateSecretResponseResultVariant0) MarshalJSON() ([]byte, error) {
+	type plain MachineClientsRotateSecretResponseResultVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *MachineClientsRotateSecretResponseResultVariant0) UnmarshalJSON(b []byte) error {
+	type plain MachineClientsRotateSecretResponseResultVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "secret"})
 }
 
 type MachineClientsRotateSecretResponse struct {
-	Object string                     `json:"object"`
-	ID     any                        `json:"id"`
-	Secret string                     `json:"secret"`
-	Extra  map[string]json.RawMessage `json:"-"`
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Action      string                     `json:"action"`
+	Summary     string                     `json:"summary"`
+	Status      string                     `json:"status"`
+	ApprovalURL any                        `json:"approval_url"`
+	ExpiresAt   any                        `json:"expires_at"`
+	CompletedAt any                        `json:"completed_at"`
+	Result      any                        `json:"result"`
+	Extra       map[string]json.RawMessage `json:"-"`
 }
 
 func (v MachineClientsRotateSecretResponse) MarshalJSON() ([]byte, error) {
@@ -1874,7 +1918,7 @@ func (v MachineClientsRotateSecretResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *MachineClientsRotateSecretResponse) UnmarshalJSON(b []byte) error {
 	type plain MachineClientsRotateSecretResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "secret"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "action", "summary", "status", "approval_url", "expires_at", "completed_at", "result"})
 }
 
 type MachineClientsRevokeResponse struct {
@@ -2049,7 +2093,7 @@ func (v *MembersUpdateInput) UnmarshalJSON(b []byte) error {
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"role", "permissions"})
 }
 
-type MembersUpdateResponse struct {
+type MembersUpdateResponseResultVariant0 struct {
 	Object       string                     `json:"object"`
 	ID           any                        `json:"id"`
 	Name         any                        `json:"name"`
@@ -2063,20 +2107,64 @@ type MembersUpdateResponse struct {
 	Extra        map[string]json.RawMessage `json:"-"`
 }
 
+func (v MembersUpdateResponseResultVariant0) MarshalJSON() ([]byte, error) {
+	type plain MembersUpdateResponseResultVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *MembersUpdateResponseResultVariant0) UnmarshalJSON(b []byte) error {
+	type plain MembersUpdateResponseResultVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "name", "email", "role", "permissions", "invited_at", "joined_at", "last_sign_in_at", "you"})
+}
+
+type MembersUpdateResponse struct {
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Action      string                     `json:"action"`
+	Summary     string                     `json:"summary"`
+	Status      string                     `json:"status"`
+	ApprovalURL any                        `json:"approval_url"`
+	ExpiresAt   any                        `json:"expires_at"`
+	CompletedAt any                        `json:"completed_at"`
+	Result      any                        `json:"result"`
+	Extra       map[string]json.RawMessage `json:"-"`
+}
+
 func (v MembersUpdateResponse) MarshalJSON() ([]byte, error) {
 	type plain MembersUpdateResponse
 	return marshalExtras(plain(v), v.Extra)
 }
 func (v *MembersUpdateResponse) UnmarshalJSON(b []byte) error {
 	type plain MembersUpdateResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "name", "email", "role", "permissions", "invited_at", "joined_at", "last_sign_in_at", "you"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "action", "summary", "status", "approval_url", "expires_at", "completed_at", "result"})
 }
 
-type MembersRemoveResponse struct {
+type MembersRemoveResponseResultVariant0 struct {
 	Object  string                     `json:"object"`
 	ID      any                        `json:"id"`
 	Deleted bool                       `json:"deleted"`
 	Extra   map[string]json.RawMessage `json:"-"`
+}
+
+func (v MembersRemoveResponseResultVariant0) MarshalJSON() ([]byte, error) {
+	type plain MembersRemoveResponseResultVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *MembersRemoveResponseResultVariant0) UnmarshalJSON(b []byte) error {
+	type plain MembersRemoveResponseResultVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "deleted"})
+}
+
+type MembersRemoveResponse struct {
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Action      string                     `json:"action"`
+	Summary     string                     `json:"summary"`
+	Status      string                     `json:"status"`
+	ApprovalURL any                        `json:"approval_url"`
+	ExpiresAt   any                        `json:"expires_at"`
+	CompletedAt any                        `json:"completed_at"`
+	Result      any                        `json:"result"`
+	Extra       map[string]json.RawMessage `json:"-"`
 }
 
 func (v MembersRemoveResponse) MarshalJSON() ([]byte, error) {
@@ -2085,7 +2173,7 @@ func (v MembersRemoveResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *MembersRemoveResponse) UnmarshalJSON(b []byte) error {
 	type plain MembersRemoveResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "deleted"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "action", "summary", "status", "approval_url", "expires_at", "completed_at", "result"})
 }
 
 type InvitationsListInput struct {
@@ -2155,7 +2243,7 @@ func (v *InvitationsCreateInput) UnmarshalJSON(b []byte) error {
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"email", "role"})
 }
 
-type InvitationsCreateResponse struct {
+type InvitationsCreateResponseResultVariant0 struct {
 	Object    string                     `json:"object"`
 	ID        any                        `json:"id"`
 	Email     string                     `json:"email"`
@@ -2167,13 +2255,35 @@ type InvitationsCreateResponse struct {
 	Extra     map[string]json.RawMessage `json:"-"`
 }
 
+func (v InvitationsCreateResponseResultVariant0) MarshalJSON() ([]byte, error) {
+	type plain InvitationsCreateResponseResultVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *InvitationsCreateResponseResultVariant0) UnmarshalJSON(b []byte) error {
+	type plain InvitationsCreateResponseResultVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "email", "role", "invited_by", "status", "created_at", "expires_at"})
+}
+
+type InvitationsCreateResponse struct {
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Action      string                     `json:"action"`
+	Summary     string                     `json:"summary"`
+	Status      string                     `json:"status"`
+	ApprovalURL any                        `json:"approval_url"`
+	ExpiresAt   any                        `json:"expires_at"`
+	CompletedAt any                        `json:"completed_at"`
+	Result      any                        `json:"result"`
+	Extra       map[string]json.RawMessage `json:"-"`
+}
+
 func (v InvitationsCreateResponse) MarshalJSON() ([]byte, error) {
 	type plain InvitationsCreateResponse
 	return marshalExtras(plain(v), v.Extra)
 }
 func (v *InvitationsCreateResponse) UnmarshalJSON(b []byte) error {
 	type plain InvitationsCreateResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "email", "role", "invited_by", "status", "created_at", "expires_at"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "action", "summary", "status", "approval_url", "expires_at", "completed_at", "result"})
 }
 
 type InvitationsResendResponse struct {
@@ -2216,6 +2326,470 @@ func (v InvitationsCancelResponse) MarshalJSON() ([]byte, error) {
 func (v *InvitationsCancelResponse) UnmarshalJSON(b []byte) error {
 	type plain InvitationsCancelResponse
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "email", "role", "invited_by", "status", "created_at", "expires_at"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant0MemberVariant0 struct {
+	Name   any                        `json:"name"`
+	Email  any                        `json:"email"`
+	Role   any                        `json:"role"`
+	You    bool                       `json:"you"`
+	Former bool                       `json:"former"`
+	Extra  map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant0MemberVariant0) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant0MemberVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant0MemberVariant0) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant0MemberVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"name", "email", "role", "you", "former"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant0 struct {
+	Object        string                     `json:"object"`
+	ID            any                        `json:"id"`
+	Name          string                     `json:"name"`
+	Scopes        []string                   `json:"scopes"`
+	Member        any                        `json:"member"`
+	CreatedAt     any                        `json:"created_at"`
+	LastUsedAt    any                        `json:"last_used_at"`
+	Secret        Optional[string]           `json:"secret,omitzero"`
+	TokenEndpoint string                     `json:"token_endpoint"`
+	Audience      string                     `json:"audience"`
+	Extra         map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant0) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant0) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "name", "scopes", "member", "created_at", "last_used_at", "secret", "token_endpoint", "audience"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant1 struct {
+	Object string                     `json:"object"`
+	ID     any                        `json:"id"`
+	Secret Optional[string]           `json:"secret,omitzero"`
+	Extra  map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant1) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant1
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant1) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant1
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "secret"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant2 struct {
+	Object       string                     `json:"object"`
+	ID           any                        `json:"id"`
+	Name         any                        `json:"name"`
+	Email        string                     `json:"email"`
+	Role         string                     `json:"role"`
+	Permissions  []string                   `json:"permissions"`
+	InvitedAt    any                        `json:"invited_at"`
+	JoinedAt     any                        `json:"joined_at"`
+	LastSignInAt any                        `json:"last_sign_in_at"`
+	You          bool                       `json:"you"`
+	Extra        map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant2) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant2
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant2) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant2
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "name", "email", "role", "permissions", "invited_at", "joined_at", "last_sign_in_at", "you"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant3 struct {
+	Object  string                     `json:"object"`
+	ID      any                        `json:"id"`
+	Deleted bool                       `json:"deleted"`
+	Extra   map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant3) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant3
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant3) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant3
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "deleted"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant4 struct {
+	Object    string                     `json:"object"`
+	ID        any                        `json:"id"`
+	Email     string                     `json:"email"`
+	Role      string                     `json:"role"`
+	InvitedBy any                        `json:"invited_by"`
+	Status    string                     `json:"status"`
+	CreatedAt any                        `json:"created_at"`
+	ExpiresAt any                        `json:"expires_at"`
+	Extra     map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant4) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant4
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant4) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant4
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "email", "role", "invited_by", "status", "created_at", "expires_at"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant5IconVariant0 struct {
+	UpdatedAt any                        `json:"updated_at"`
+	Extra     map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant5IconVariant0) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant5IconVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant5IconVariant0) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant5IconVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"updated_at"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant5ProductTypeVariant0 struct {
+	Type  string                     `json:"type"`
+	Other Optional[string]           `json:"other,omitzero"`
+	Extra map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant5ProductTypeVariant0) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant5ProductTypeVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant5ProductTypeVariant0) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant5ProductTypeVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"type", "other"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant5DataRetention struct {
+	EvidenceDays int64                      `json:"evidence_days"`
+	MaxDays      int64                      `json:"max_days"`
+	Options      []int64                    `json:"options"`
+	Extra        map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant5DataRetention) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant5DataRetention
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant5DataRetention) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant5DataRetention
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"evidence_days", "max_days", "options"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant5 struct {
+	Object        string                                                         `json:"object"`
+	ID            string                                                         `json:"id"`
+	Name          string                                                         `json:"name"`
+	Icon          any                                                            `json:"icon"`
+	TimeZone      any                                                            `json:"time_zone"`
+	Website       any                                                            `json:"website"`
+	ProductType   any                                                            `json:"product_type"`
+	DataRetention ApprovalRequestsGetResponseResultVariant0Variant5DataRetention `json:"data_retention"`
+	Extra         map[string]json.RawMessage                                     `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant5) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant5
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant5) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant5
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "name", "icon", "time_zone", "website", "product_type", "data_retention"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant6ExportVariant0 struct {
+	ID             string                     `json:"id"`
+	State          string                     `json:"state"`
+	RequestedByYou bool                       `json:"requested_by_you"`
+	RequestedAt    any                        `json:"requested_at"`
+	CompletedAt    any                        `json:"completed_at"`
+	ExpiresAt      any                        `json:"expires_at"`
+	Parts          any                        `json:"parts"`
+	Bytes          any                        `json:"bytes"`
+	CanDelete      bool                       `json:"can_delete"`
+	Extra          map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant6ExportVariant0) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant6ExportVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant6ExportVariant0) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant6ExportVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"id", "state", "requested_by_you", "requested_at", "completed_at", "expires_at", "parts", "bytes", "can_delete"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant6 struct {
+	Object        string                     `json:"object"`
+	Export        any                        `json:"export"`
+	NextAllowedAt any                        `json:"next_allowed_at"`
+	Extra         map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant6) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant6
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant6) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant6
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "export", "next_allowed_at"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant7 struct {
+	Object    string                     `json:"object"`
+	ID        string                     `json:"id"`
+	Status    string                     `json:"status"`
+	StatusURL string                     `json:"status_url"`
+	Extra     map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant7) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant7
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant7) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant7
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "status", "status_url"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant8AddressVariant0 struct {
+	Line1      string                     `json:"line1"`
+	Line2      string                     `json:"line2"`
+	City       string                     `json:"city"`
+	State      string                     `json:"state"`
+	PostalCode string                     `json:"postal_code"`
+	Country    string                     `json:"country"`
+	Extra      map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant8AddressVariant0) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant8AddressVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant8AddressVariant0) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant8AddressVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"line1", "line2", "city", "state", "postal_code", "country"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant8TaxIDVariant0 struct {
+	Type  string                     `json:"type"`
+	Value string                     `json:"value"`
+	Extra map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant8TaxIDVariant0) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant8TaxIDVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant8TaxIDVariant0) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant8TaxIDVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"type", "value"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant8 struct {
+	Object           string                     `json:"object"`
+	Name             string                     `json:"name"`
+	Email            string                     `json:"email"`
+	UsesAccountEmail bool                       `json:"uses_account_email"`
+	Address          any                        `json:"address"`
+	TaxID            any                        `json:"tax_id"`
+	Extra            map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant8) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant8
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant8) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant8
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "name", "email", "uses_account_email", "address", "tax_id"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant9 struct {
+	Object           string                     `json:"object"`
+	Enabled          bool                       `json:"enabled"`
+	UsagePercent     any                        `json:"usage_percent"`
+	Amount           any                        `json:"amount"`
+	Currency         any                        `json:"currency"`
+	CreditsPerReload any                        `json:"credits_per_reload"`
+	Extra            map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant9) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant9
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant9) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant9
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "enabled", "usage_percent", "amount", "currency", "credits_per_reload"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant10 struct {
+	Object   string                     `json:"object"`
+	Currency string                     `json:"currency"`
+	Extra    map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant10) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant10
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant10) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant10
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "currency"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant11PromotionVariant0 struct {
+	Code       string                     `json:"code"`
+	Amount     int64                      `json:"amount"`
+	FullAmount int64                      `json:"full_amount"`
+	Extra      map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant11PromotionVariant0) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant11PromotionVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant11PromotionVariant0) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant11PromotionVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"code", "amount", "full_amount"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant11 struct {
+	Object         string                     `json:"object"`
+	ID             any                        `json:"id"`
+	Kind           string                     `json:"kind"`
+	Status         string                     `json:"status"`
+	PaymentPageURL any                        `json:"payment_page_url"`
+	Credits        any                        `json:"credits"`
+	BonusCredits   any                        `json:"bonus_credits"`
+	Scheduled      bool                       `json:"scheduled"`
+	Promotion      any                        `json:"promotion"`
+	Extra          map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant11) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant11
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant11) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant11
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "kind", "status", "payment_page_url", "credits", "bonus_credits", "scheduled", "promotion"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant12 struct {
+	Object string                     `json:"object"`
+	Status string                     `json:"status"`
+	Extra  map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant12) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant12
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant12) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant12
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "status"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant13 struct {
+	Object string                     `json:"object"`
+	Status string                     `json:"status"`
+	Extra  map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant13) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant13
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant13) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant13
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "status"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant14OverdueInvoicesItem struct {
+	Number   any                        `json:"number"`
+	Amount   int64                      `json:"amount"`
+	Currency string                     `json:"currency"`
+	Status   string                     `json:"status"`
+	Extra    map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant14OverdueInvoicesItem) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant14OverdueInvoicesItem
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant14OverdueInvoicesItem) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant14OverdueInvoicesItem
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"number", "amount", "currency", "status"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant14 struct {
+	Object          string                                                                  `json:"object"`
+	Status          string                                                                  `json:"status"`
+	OverdueInvoices []ApprovalRequestsGetResponseResultVariant0Variant14OverdueInvoicesItem `json:"overdue_invoices"`
+	Extra           map[string]json.RawMessage                                              `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant14) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant14
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant14) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant14
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "status", "overdue_invoices"})
+}
+
+type ApprovalRequestsGetResponseResultVariant0Variant15 struct {
+	Object string                     `json:"object"`
+	Status string                     `json:"status"`
+	Plan   any                        `json:"plan"`
+	Extra  map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponseResultVariant0Variant15) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant15
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponseResultVariant0Variant15) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponseResultVariant0Variant15
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "status", "plan"})
+}
+
+type ApprovalRequestsGetResponse struct {
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Action      string                     `json:"action"`
+	Summary     string                     `json:"summary"`
+	Status      string                     `json:"status"`
+	ApprovalURL any                        `json:"approval_url"`
+	ExpiresAt   any                        `json:"expires_at"`
+	CompletedAt any                        `json:"completed_at"`
+	Result      any                        `json:"result"`
+	Extra       map[string]json.RawMessage `json:"-"`
+}
+
+func (v ApprovalRequestsGetResponse) MarshalJSON() ([]byte, error) {
+	type plain ApprovalRequestsGetResponse
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *ApprovalRequestsGetResponse) UnmarshalJSON(b []byte) error {
+	type plain ApprovalRequestsGetResponse
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "action", "summary", "status", "approval_url", "expires_at", "completed_at", "result"})
 }
 
 type WorkspaceGetResponseIconVariant0 struct {
@@ -2508,61 +3082,83 @@ func (v *WorkspaceRetentionInput) UnmarshalJSON(b []byte) error {
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"evidence_days"})
 }
 
-type WorkspaceRetentionResponseIconVariant0 struct {
+type WorkspaceRetentionResponseResultVariant0IconVariant0 struct {
 	UpdatedAt any                        `json:"updated_at"`
 	Extra     map[string]json.RawMessage `json:"-"`
 }
 
-func (v WorkspaceRetentionResponseIconVariant0) MarshalJSON() ([]byte, error) {
-	type plain WorkspaceRetentionResponseIconVariant0
+func (v WorkspaceRetentionResponseResultVariant0IconVariant0) MarshalJSON() ([]byte, error) {
+	type plain WorkspaceRetentionResponseResultVariant0IconVariant0
 	return marshalExtras(plain(v), v.Extra)
 }
-func (v *WorkspaceRetentionResponseIconVariant0) UnmarshalJSON(b []byte) error {
-	type plain WorkspaceRetentionResponseIconVariant0
+func (v *WorkspaceRetentionResponseResultVariant0IconVariant0) UnmarshalJSON(b []byte) error {
+	type plain WorkspaceRetentionResponseResultVariant0IconVariant0
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"updated_at"})
 }
 
-type WorkspaceRetentionResponseProductTypeVariant0 struct {
+type WorkspaceRetentionResponseResultVariant0ProductTypeVariant0 struct {
 	Type  string                     `json:"type"`
 	Other Optional[string]           `json:"other,omitzero"`
 	Extra map[string]json.RawMessage `json:"-"`
 }
 
-func (v WorkspaceRetentionResponseProductTypeVariant0) MarshalJSON() ([]byte, error) {
-	type plain WorkspaceRetentionResponseProductTypeVariant0
+func (v WorkspaceRetentionResponseResultVariant0ProductTypeVariant0) MarshalJSON() ([]byte, error) {
+	type plain WorkspaceRetentionResponseResultVariant0ProductTypeVariant0
 	return marshalExtras(plain(v), v.Extra)
 }
-func (v *WorkspaceRetentionResponseProductTypeVariant0) UnmarshalJSON(b []byte) error {
-	type plain WorkspaceRetentionResponseProductTypeVariant0
+func (v *WorkspaceRetentionResponseResultVariant0ProductTypeVariant0) UnmarshalJSON(b []byte) error {
+	type plain WorkspaceRetentionResponseResultVariant0ProductTypeVariant0
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"type", "other"})
 }
 
-type WorkspaceRetentionResponseDataRetention struct {
+type WorkspaceRetentionResponseResultVariant0DataRetention struct {
 	EvidenceDays int64                      `json:"evidence_days"`
 	MaxDays      int64                      `json:"max_days"`
 	Options      []int64                    `json:"options"`
 	Extra        map[string]json.RawMessage `json:"-"`
 }
 
-func (v WorkspaceRetentionResponseDataRetention) MarshalJSON() ([]byte, error) {
-	type plain WorkspaceRetentionResponseDataRetention
+func (v WorkspaceRetentionResponseResultVariant0DataRetention) MarshalJSON() ([]byte, error) {
+	type plain WorkspaceRetentionResponseResultVariant0DataRetention
 	return marshalExtras(plain(v), v.Extra)
 }
-func (v *WorkspaceRetentionResponseDataRetention) UnmarshalJSON(b []byte) error {
-	type plain WorkspaceRetentionResponseDataRetention
+func (v *WorkspaceRetentionResponseResultVariant0DataRetention) UnmarshalJSON(b []byte) error {
+	type plain WorkspaceRetentionResponseResultVariant0DataRetention
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"evidence_days", "max_days", "options"})
 }
 
+type WorkspaceRetentionResponseResultVariant0 struct {
+	Object        string                                                `json:"object"`
+	ID            string                                                `json:"id"`
+	Name          string                                                `json:"name"`
+	Icon          any                                                   `json:"icon"`
+	TimeZone      any                                                   `json:"time_zone"`
+	Website       any                                                   `json:"website"`
+	ProductType   any                                                   `json:"product_type"`
+	DataRetention WorkspaceRetentionResponseResultVariant0DataRetention `json:"data_retention"`
+	Extra         map[string]json.RawMessage                            `json:"-"`
+}
+
+func (v WorkspaceRetentionResponseResultVariant0) MarshalJSON() ([]byte, error) {
+	type plain WorkspaceRetentionResponseResultVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *WorkspaceRetentionResponseResultVariant0) UnmarshalJSON(b []byte) error {
+	type plain WorkspaceRetentionResponseResultVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "name", "icon", "time_zone", "website", "product_type", "data_retention"})
+}
+
 type WorkspaceRetentionResponse struct {
-	Object        string                                  `json:"object"`
-	ID            string                                  `json:"id"`
-	Name          string                                  `json:"name"`
-	Icon          any                                     `json:"icon"`
-	TimeZone      any                                     `json:"time_zone"`
-	Website       any                                     `json:"website"`
-	ProductType   any                                     `json:"product_type"`
-	DataRetention WorkspaceRetentionResponseDataRetention `json:"data_retention"`
-	Extra         map[string]json.RawMessage              `json:"-"`
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Action      string                     `json:"action"`
+	Summary     string                     `json:"summary"`
+	Status      string                     `json:"status"`
+	ApprovalURL any                        `json:"approval_url"`
+	ExpiresAt   any                        `json:"expires_at"`
+	CompletedAt any                        `json:"completed_at"`
+	Result      any                        `json:"result"`
+	Extra       map[string]json.RawMessage `json:"-"`
 }
 
 func (v WorkspaceRetentionResponse) MarshalJSON() ([]byte, error) {
@@ -2571,7 +3167,7 @@ func (v WorkspaceRetentionResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *WorkspaceRetentionResponse) UnmarshalJSON(b []byte) error {
 	type plain WorkspaceRetentionResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "name", "icon", "time_zone", "website", "product_type", "data_retention"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "action", "summary", "status", "approval_url", "expires_at", "completed_at", "result"})
 }
 
 type WorkspaceSetupResponseStepsItem struct {
@@ -5386,7 +5982,7 @@ func (v *WorkspaceExportsCreateInput) UnmarshalJSON(b []byte) error {
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"password", "encryption"})
 }
 
-type WorkspaceExportsCreateResponseExportVariant0 struct {
+type WorkspaceExportsCreateResponseResultVariant0ExportVariant0 struct {
 	ID             string                     `json:"id"`
 	State          string                     `json:"state"`
 	RequestedByYou bool                       `json:"requested_by_you"`
@@ -5399,20 +5995,42 @@ type WorkspaceExportsCreateResponseExportVariant0 struct {
 	Extra          map[string]json.RawMessage `json:"-"`
 }
 
-func (v WorkspaceExportsCreateResponseExportVariant0) MarshalJSON() ([]byte, error) {
-	type plain WorkspaceExportsCreateResponseExportVariant0
+func (v WorkspaceExportsCreateResponseResultVariant0ExportVariant0) MarshalJSON() ([]byte, error) {
+	type plain WorkspaceExportsCreateResponseResultVariant0ExportVariant0
 	return marshalExtras(plain(v), v.Extra)
 }
-func (v *WorkspaceExportsCreateResponseExportVariant0) UnmarshalJSON(b []byte) error {
-	type plain WorkspaceExportsCreateResponseExportVariant0
+func (v *WorkspaceExportsCreateResponseResultVariant0ExportVariant0) UnmarshalJSON(b []byte) error {
+	type plain WorkspaceExportsCreateResponseResultVariant0ExportVariant0
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"id", "state", "requested_by_you", "requested_at", "completed_at", "expires_at", "parts", "bytes", "can_delete"})
 }
 
-type WorkspaceExportsCreateResponse struct {
+type WorkspaceExportsCreateResponseResultVariant0 struct {
 	Object        string                     `json:"object"`
 	Export        any                        `json:"export"`
 	NextAllowedAt any                        `json:"next_allowed_at"`
 	Extra         map[string]json.RawMessage `json:"-"`
+}
+
+func (v WorkspaceExportsCreateResponseResultVariant0) MarshalJSON() ([]byte, error) {
+	type plain WorkspaceExportsCreateResponseResultVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *WorkspaceExportsCreateResponseResultVariant0) UnmarshalJSON(b []byte) error {
+	type plain WorkspaceExportsCreateResponseResultVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "export", "next_allowed_at"})
+}
+
+type WorkspaceExportsCreateResponse struct {
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Action      string                     `json:"action"`
+	Summary     string                     `json:"summary"`
+	Status      string                     `json:"status"`
+	ApprovalURL any                        `json:"approval_url"`
+	ExpiresAt   any                        `json:"expires_at"`
+	CompletedAt any                        `json:"completed_at"`
+	Result      any                        `json:"result"`
+	Extra       map[string]json.RawMessage `json:"-"`
 }
 
 func (v WorkspaceExportsCreateResponse) MarshalJSON() ([]byte, error) {
@@ -5421,7 +6039,7 @@ func (v WorkspaceExportsCreateResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *WorkspaceExportsCreateResponse) UnmarshalJSON(b []byte) error {
 	type plain WorkspaceExportsCreateResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "export", "next_allowed_at"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "action", "summary", "status", "approval_url", "expires_at", "completed_at", "result"})
 }
 
 type WorkspaceExportsStatusResponseExportVariant0 struct {
@@ -5682,12 +6300,35 @@ func (v *DeletionsCreateInput) UnmarshalJSON(b []byte) error {
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"selector"})
 }
 
-type DeletionsCreateResponse struct {
+type DeletionsCreateResponseResultVariant0 struct {
 	Object    string                     `json:"object"`
 	ID        string                     `json:"id"`
 	Status    string                     `json:"status"`
 	StatusURL string                     `json:"status_url"`
 	Extra     map[string]json.RawMessage `json:"-"`
+}
+
+func (v DeletionsCreateResponseResultVariant0) MarshalJSON() ([]byte, error) {
+	type plain DeletionsCreateResponseResultVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *DeletionsCreateResponseResultVariant0) UnmarshalJSON(b []byte) error {
+	type plain DeletionsCreateResponseResultVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "status", "status_url"})
+}
+
+type DeletionsCreateResponse struct {
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Status      string                     `json:"status"`
+	StatusURL   string                     `json:"status_url"`
+	Action      Optional[string]           `json:"action,omitzero"`
+	Summary     Optional[string]           `json:"summary,omitzero"`
+	ApprovalURL Optional[any]              `json:"approval_url,omitzero"`
+	ExpiresAt   Optional[any]              `json:"expires_at,omitzero"`
+	CompletedAt Optional[any]              `json:"completed_at,omitzero"`
+	Result      Optional[any]              `json:"result,omitzero"`
+	Extra       map[string]json.RawMessage `json:"-"`
 }
 
 func (v DeletionsCreateResponse) MarshalJSON() ([]byte, error) {
@@ -5696,7 +6337,7 @@ func (v DeletionsCreateResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *DeletionsCreateResponse) UnmarshalJSON(b []byte) error {
 	type plain DeletionsCreateResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "status", "status_url"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "status", "status_url", "action", "summary", "approval_url", "expires_at", "completed_at", "result"})
 }
 
 type DeletionsGetResponse struct {
@@ -7790,7 +8431,6 @@ func (v *BillingCodesPreviewInput) UnmarshalJSON(b []byte) error {
 
 type BillingCodesPreviewResponsePlan struct {
 	Name              string                     `json:"name"`
-	Description       any                        `json:"description"`
 	Credits           int64                      `json:"credits"`
 	CreditCadence     any                        `json:"credit_cadence"`
 	CreditExpiry      any                        `json:"credit_expiry"`
@@ -7813,7 +8453,7 @@ func (v BillingCodesPreviewResponsePlan) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingCodesPreviewResponsePlan) UnmarshalJSON(b []byte) error {
 	type plain BillingCodesPreviewResponsePlan
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"name", "description", "credits", "credit_cadence", "credit_expiry", "credit_expiry_days", "team_seats", "protected_benefits", "custom_policies", "rate", "burst", "concurrency", "retention_days", "duration_months", "ends_at"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"name", "credits", "credit_cadence", "credit_expiry", "credit_expiry_days", "team_seats", "protected_benefits", "custom_policies", "rate", "burst", "concurrency", "retention_days", "duration_months", "ends_at"})
 }
 
 type BillingCodesPreviewResponse struct {
@@ -8085,7 +8725,7 @@ func (v *BillingDetailsUpdateInput) UnmarshalJSON(b []byte) error {
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"name", "email", "address", "tax_id"})
 }
 
-type BillingDetailsUpdateResponseAddressVariant0 struct {
+type BillingDetailsUpdateResponseResultVariant0AddressVariant0 struct {
 	Line1      string                     `json:"line1"`
 	Line2      string                     `json:"line2"`
 	City       string                     `json:"city"`
@@ -8095,31 +8735,31 @@ type BillingDetailsUpdateResponseAddressVariant0 struct {
 	Extra      map[string]json.RawMessage `json:"-"`
 }
 
-func (v BillingDetailsUpdateResponseAddressVariant0) MarshalJSON() ([]byte, error) {
-	type plain BillingDetailsUpdateResponseAddressVariant0
+func (v BillingDetailsUpdateResponseResultVariant0AddressVariant0) MarshalJSON() ([]byte, error) {
+	type plain BillingDetailsUpdateResponseResultVariant0AddressVariant0
 	return marshalExtras(plain(v), v.Extra)
 }
-func (v *BillingDetailsUpdateResponseAddressVariant0) UnmarshalJSON(b []byte) error {
-	type plain BillingDetailsUpdateResponseAddressVariant0
+func (v *BillingDetailsUpdateResponseResultVariant0AddressVariant0) UnmarshalJSON(b []byte) error {
+	type plain BillingDetailsUpdateResponseResultVariant0AddressVariant0
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"line1", "line2", "city", "state", "postal_code", "country"})
 }
 
-type BillingDetailsUpdateResponseTaxIDVariant0 struct {
+type BillingDetailsUpdateResponseResultVariant0TaxIDVariant0 struct {
 	Type  string                     `json:"type"`
 	Value string                     `json:"value"`
 	Extra map[string]json.RawMessage `json:"-"`
 }
 
-func (v BillingDetailsUpdateResponseTaxIDVariant0) MarshalJSON() ([]byte, error) {
-	type plain BillingDetailsUpdateResponseTaxIDVariant0
+func (v BillingDetailsUpdateResponseResultVariant0TaxIDVariant0) MarshalJSON() ([]byte, error) {
+	type plain BillingDetailsUpdateResponseResultVariant0TaxIDVariant0
 	return marshalExtras(plain(v), v.Extra)
 }
-func (v *BillingDetailsUpdateResponseTaxIDVariant0) UnmarshalJSON(b []byte) error {
-	type plain BillingDetailsUpdateResponseTaxIDVariant0
+func (v *BillingDetailsUpdateResponseResultVariant0TaxIDVariant0) UnmarshalJSON(b []byte) error {
+	type plain BillingDetailsUpdateResponseResultVariant0TaxIDVariant0
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"type", "value"})
 }
 
-type BillingDetailsUpdateResponse struct {
+type BillingDetailsUpdateResponseResultVariant0 struct {
 	Object           string                     `json:"object"`
 	Name             string                     `json:"name"`
 	Email            string                     `json:"email"`
@@ -8129,13 +8769,51 @@ type BillingDetailsUpdateResponse struct {
 	Extra            map[string]json.RawMessage `json:"-"`
 }
 
+func (v BillingDetailsUpdateResponseResultVariant0) MarshalJSON() ([]byte, error) {
+	type plain BillingDetailsUpdateResponseResultVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *BillingDetailsUpdateResponseResultVariant0) UnmarshalJSON(b []byte) error {
+	type plain BillingDetailsUpdateResponseResultVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "name", "email", "uses_account_email", "address", "tax_id"})
+}
+
+type BillingDetailsUpdateResponse struct {
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Action      string                     `json:"action"`
+	Summary     string                     `json:"summary"`
+	Status      string                     `json:"status"`
+	ApprovalURL any                        `json:"approval_url"`
+	ExpiresAt   any                        `json:"expires_at"`
+	CompletedAt any                        `json:"completed_at"`
+	Result      any                        `json:"result"`
+	Extra       map[string]json.RawMessage `json:"-"`
+}
+
 func (v BillingDetailsUpdateResponse) MarshalJSON() ([]byte, error) {
 	type plain BillingDetailsUpdateResponse
 	return marshalExtras(plain(v), v.Extra)
 }
 func (v *BillingDetailsUpdateResponse) UnmarshalJSON(b []byte) error {
 	type plain BillingDetailsUpdateResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "name", "email", "uses_account_email", "address", "tax_id"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "action", "summary", "status", "approval_url", "expires_at", "completed_at", "result"})
+}
+
+type BillingPaymentsGetResponsePromotionVariant0 struct {
+	Code       string                     `json:"code"`
+	Amount     int64                      `json:"amount"`
+	FullAmount int64                      `json:"full_amount"`
+	Extra      map[string]json.RawMessage `json:"-"`
+}
+
+func (v BillingPaymentsGetResponsePromotionVariant0) MarshalJSON() ([]byte, error) {
+	type plain BillingPaymentsGetResponsePromotionVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *BillingPaymentsGetResponsePromotionVariant0) UnmarshalJSON(b []byte) error {
+	type plain BillingPaymentsGetResponsePromotionVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"code", "amount", "full_amount"})
 }
 
 type BillingPaymentsGetResponse struct {
@@ -8147,6 +8825,7 @@ type BillingPaymentsGetResponse struct {
 	Credits        any                        `json:"credits"`
 	BonusCredits   any                        `json:"bonus_credits"`
 	Scheduled      bool                       `json:"scheduled"`
+	Promotion      any                        `json:"promotion"`
 	Extra          map[string]json.RawMessage `json:"-"`
 }
 
@@ -8156,7 +8835,7 @@ func (v BillingPaymentsGetResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingPaymentsGetResponse) UnmarshalJSON(b []byte) error {
 	type plain BillingPaymentsGetResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "kind", "status", "payment_page_url", "credits", "bonus_credits", "scheduled"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "kind", "status", "payment_page_url", "credits", "bonus_credits", "scheduled", "promotion"})
 }
 
 type BillingQuotesCreateInput struct {
@@ -8286,7 +8965,7 @@ func (v *BillingAutoReloadUpdateInput) UnmarshalJSON(b []byte) error {
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"enabled", "usage_percent", "amount", "currency"})
 }
 
-type BillingAutoReloadUpdateResponse struct {
+type BillingAutoReloadUpdateResponseResultVariant0 struct {
 	Object           string                     `json:"object"`
 	Enabled          bool                       `json:"enabled"`
 	UsagePercent     any                        `json:"usage_percent"`
@@ -8296,13 +8975,35 @@ type BillingAutoReloadUpdateResponse struct {
 	Extra            map[string]json.RawMessage `json:"-"`
 }
 
+func (v BillingAutoReloadUpdateResponseResultVariant0) MarshalJSON() ([]byte, error) {
+	type plain BillingAutoReloadUpdateResponseResultVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *BillingAutoReloadUpdateResponseResultVariant0) UnmarshalJSON(b []byte) error {
+	type plain BillingAutoReloadUpdateResponseResultVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "enabled", "usage_percent", "amount", "currency", "credits_per_reload"})
+}
+
+type BillingAutoReloadUpdateResponse struct {
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Action      string                     `json:"action"`
+	Summary     string                     `json:"summary"`
+	Status      string                     `json:"status"`
+	ApprovalURL any                        `json:"approval_url"`
+	ExpiresAt   any                        `json:"expires_at"`
+	CompletedAt any                        `json:"completed_at"`
+	Result      any                        `json:"result"`
+	Extra       map[string]json.RawMessage `json:"-"`
+}
+
 func (v BillingAutoReloadUpdateResponse) MarshalJSON() ([]byte, error) {
 	type plain BillingAutoReloadUpdateResponse
 	return marshalExtras(plain(v), v.Extra)
 }
 func (v *BillingAutoReloadUpdateResponse) UnmarshalJSON(b []byte) error {
 	type plain BillingAutoReloadUpdateResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "enabled", "usage_percent", "amount", "currency", "credits_per_reload"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "action", "summary", "status", "approval_url", "expires_at", "completed_at", "result"})
 }
 
 type BillingCurrencyChangeInput struct {
@@ -8319,10 +9020,32 @@ func (v *BillingCurrencyChangeInput) UnmarshalJSON(b []byte) error {
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"currency"})
 }
 
-type BillingCurrencyChangeResponse struct {
+type BillingCurrencyChangeResponseResultVariant0 struct {
 	Object   string                     `json:"object"`
 	Currency string                     `json:"currency"`
 	Extra    map[string]json.RawMessage `json:"-"`
+}
+
+func (v BillingCurrencyChangeResponseResultVariant0) MarshalJSON() ([]byte, error) {
+	type plain BillingCurrencyChangeResponseResultVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *BillingCurrencyChangeResponseResultVariant0) UnmarshalJSON(b []byte) error {
+	type plain BillingCurrencyChangeResponseResultVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "currency"})
+}
+
+type BillingCurrencyChangeResponse struct {
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Action      string                     `json:"action"`
+	Summary     string                     `json:"summary"`
+	Status      string                     `json:"status"`
+	ApprovalURL any                        `json:"approval_url"`
+	ExpiresAt   any                        `json:"expires_at"`
+	CompletedAt any                        `json:"completed_at"`
+	Result      any                        `json:"result"`
+	Extra       map[string]json.RawMessage `json:"-"`
 }
 
 func (v BillingCurrencyChangeResponse) MarshalJSON() ([]byte, error) {
@@ -8331,13 +9054,14 @@ func (v BillingCurrencyChangeResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingCurrencyChangeResponse) UnmarshalJSON(b []byte) error {
 	type plain BillingCurrencyChangeResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "currency"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "action", "summary", "status", "approval_url", "expires_at", "completed_at", "result"})
 }
 
 type BillingCreditsBuyInput struct {
-	Amount   int64                      `json:"amount"`
-	Currency Optional[string]           `json:"currency,omitzero"`
-	Extra    map[string]json.RawMessage `json:"-"`
+	Amount    int64                      `json:"amount"`
+	Currency  Optional[string]           `json:"currency,omitzero"`
+	PromoCode Optional[string]           `json:"promo_code,omitzero"`
+	Extra     map[string]json.RawMessage `json:"-"`
 }
 
 func (v BillingCreditsBuyInput) MarshalJSON() ([]byte, error) {
@@ -8346,7 +9070,23 @@ func (v BillingCreditsBuyInput) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingCreditsBuyInput) UnmarshalJSON(b []byte) error {
 	type plain BillingCreditsBuyInput
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"amount", "currency"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"amount", "currency", "promo_code"})
+}
+
+type BillingCreditsBuyResponsePromotionVariant0 struct {
+	Code       string                     `json:"code"`
+	Amount     int64                      `json:"amount"`
+	FullAmount int64                      `json:"full_amount"`
+	Extra      map[string]json.RawMessage `json:"-"`
+}
+
+func (v BillingCreditsBuyResponsePromotionVariant0) MarshalJSON() ([]byte, error) {
+	type plain BillingCreditsBuyResponsePromotionVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *BillingCreditsBuyResponsePromotionVariant0) UnmarshalJSON(b []byte) error {
+	type plain BillingCreditsBuyResponsePromotionVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"code", "amount", "full_amount"})
 }
 
 type BillingCreditsBuyResponse struct {
@@ -8358,6 +9098,7 @@ type BillingCreditsBuyResponse struct {
 	Credits        any                        `json:"credits"`
 	BonusCredits   any                        `json:"bonus_credits"`
 	Scheduled      bool                       `json:"scheduled"`
+	Promotion      any                        `json:"promotion"`
 	Extra          map[string]json.RawMessage `json:"-"`
 }
 
@@ -8367,7 +9108,7 @@ func (v BillingCreditsBuyResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingCreditsBuyResponse) UnmarshalJSON(b []byte) error {
 	type plain BillingCreditsBuyResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "kind", "status", "payment_page_url", "credits", "bonus_credits", "scheduled"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "kind", "status", "payment_page_url", "credits", "bonus_credits", "scheduled", "promotion"})
 }
 
 type BillingCreditsRetryInput struct {
@@ -8384,6 +9125,22 @@ func (v *BillingCreditsRetryInput) UnmarshalJSON(b []byte) error {
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"payment_method_id"})
 }
 
+type BillingCreditsRetryResponsePromotionVariant0 struct {
+	Code       string                     `json:"code"`
+	Amount     int64                      `json:"amount"`
+	FullAmount int64                      `json:"full_amount"`
+	Extra      map[string]json.RawMessage `json:"-"`
+}
+
+func (v BillingCreditsRetryResponsePromotionVariant0) MarshalJSON() ([]byte, error) {
+	type plain BillingCreditsRetryResponsePromotionVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *BillingCreditsRetryResponsePromotionVariant0) UnmarshalJSON(b []byte) error {
+	type plain BillingCreditsRetryResponsePromotionVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"code", "amount", "full_amount"})
+}
+
 type BillingCreditsRetryResponse struct {
 	Object         string                     `json:"object"`
 	ID             any                        `json:"id"`
@@ -8393,6 +9150,7 @@ type BillingCreditsRetryResponse struct {
 	Credits        any                        `json:"credits"`
 	BonusCredits   any                        `json:"bonus_credits"`
 	Scheduled      bool                       `json:"scheduled"`
+	Promotion      any                        `json:"promotion"`
 	Extra          map[string]json.RawMessage `json:"-"`
 }
 
@@ -8402,7 +9160,7 @@ func (v BillingCreditsRetryResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingCreditsRetryResponse) UnmarshalJSON(b []byte) error {
 	type plain BillingCreditsRetryResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "kind", "status", "payment_page_url", "credits", "bonus_credits", "scheduled"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "kind", "status", "payment_page_url", "credits", "bonus_credits", "scheduled", "promotion"})
 }
 
 type BillingPlanChangeInput struct {
@@ -8419,6 +9177,22 @@ func (v *BillingPlanChangeInput) UnmarshalJSON(b []byte) error {
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"payment_method_id"})
 }
 
+type BillingPlanChangeResponsePromotionVariant0 struct {
+	Code       string                     `json:"code"`
+	Amount     int64                      `json:"amount"`
+	FullAmount int64                      `json:"full_amount"`
+	Extra      map[string]json.RawMessage `json:"-"`
+}
+
+func (v BillingPlanChangeResponsePromotionVariant0) MarshalJSON() ([]byte, error) {
+	type plain BillingPlanChangeResponsePromotionVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *BillingPlanChangeResponsePromotionVariant0) UnmarshalJSON(b []byte) error {
+	type plain BillingPlanChangeResponsePromotionVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"code", "amount", "full_amount"})
+}
+
 type BillingPlanChangeResponse struct {
 	Object         string                     `json:"object"`
 	ID             any                        `json:"id"`
@@ -8428,6 +9202,7 @@ type BillingPlanChangeResponse struct {
 	Credits        any                        `json:"credits"`
 	BonusCredits   any                        `json:"bonus_credits"`
 	Scheduled      bool                       `json:"scheduled"`
+	Promotion      any                        `json:"promotion"`
 	Extra          map[string]json.RawMessage `json:"-"`
 }
 
@@ -8437,13 +9212,35 @@ func (v BillingPlanChangeResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingPlanChangeResponse) UnmarshalJSON(b []byte) error {
 	type plain BillingPlanChangeResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "kind", "status", "payment_page_url", "credits", "bonus_credits", "scheduled"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "kind", "status", "payment_page_url", "credits", "bonus_credits", "scheduled", "promotion"})
 }
 
-type BillingDowngradeUndoResponse struct {
+type BillingDowngradeUndoResponseResultVariant0 struct {
 	Object string                     `json:"object"`
 	Status string                     `json:"status"`
 	Extra  map[string]json.RawMessage `json:"-"`
+}
+
+func (v BillingDowngradeUndoResponseResultVariant0) MarshalJSON() ([]byte, error) {
+	type plain BillingDowngradeUndoResponseResultVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *BillingDowngradeUndoResponseResultVariant0) UnmarshalJSON(b []byte) error {
+	type plain BillingDowngradeUndoResponseResultVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "status"})
+}
+
+type BillingDowngradeUndoResponse struct {
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Action      string                     `json:"action"`
+	Summary     string                     `json:"summary"`
+	Status      string                     `json:"status"`
+	ApprovalURL any                        `json:"approval_url"`
+	ExpiresAt   any                        `json:"expires_at"`
+	CompletedAt any                        `json:"completed_at"`
+	Result      any                        `json:"result"`
+	Extra       map[string]json.RawMessage `json:"-"`
 }
 
 func (v BillingDowngradeUndoResponse) MarshalJSON() ([]byte, error) {
@@ -8452,13 +9249,35 @@ func (v BillingDowngradeUndoResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingDowngradeUndoResponse) UnmarshalJSON(b []byte) error {
 	type plain BillingDowngradeUndoResponse
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "action", "summary", "status", "approval_url", "expires_at", "completed_at", "result"})
+}
+
+type BillingSubscriptionResumeResponseResultVariant0 struct {
+	Object string                     `json:"object"`
+	Status string                     `json:"status"`
+	Extra  map[string]json.RawMessage `json:"-"`
+}
+
+func (v BillingSubscriptionResumeResponseResultVariant0) MarshalJSON() ([]byte, error) {
+	type plain BillingSubscriptionResumeResponseResultVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *BillingSubscriptionResumeResponseResultVariant0) UnmarshalJSON(b []byte) error {
+	type plain BillingSubscriptionResumeResponseResultVariant0
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "status"})
 }
 
 type BillingSubscriptionResumeResponse struct {
-	Object string                     `json:"object"`
-	Status string                     `json:"status"`
-	Extra  map[string]json.RawMessage `json:"-"`
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Action      string                     `json:"action"`
+	Summary     string                     `json:"summary"`
+	Status      string                     `json:"status"`
+	ApprovalURL any                        `json:"approval_url"`
+	ExpiresAt   any                        `json:"expires_at"`
+	CompletedAt any                        `json:"completed_at"`
+	Result      any                        `json:"result"`
+	Extra       map[string]json.RawMessage `json:"-"`
 }
 
 func (v BillingSubscriptionResumeResponse) MarshalJSON() ([]byte, error) {
@@ -8467,7 +9286,7 @@ func (v BillingSubscriptionResumeResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingSubscriptionResumeResponse) UnmarshalJSON(b []byte) error {
 	type plain BillingSubscriptionResumeResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "status"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "action", "summary", "status", "approval_url", "expires_at", "completed_at", "result"})
 }
 
 type BillingOverduePayInput struct {
@@ -8485,6 +9304,22 @@ func (v *BillingOverduePayInput) UnmarshalJSON(b []byte) error {
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"invoice_number", "payment_method_id"})
 }
 
+type BillingOverduePayResponsePromotionVariant0 struct {
+	Code       string                     `json:"code"`
+	Amount     int64                      `json:"amount"`
+	FullAmount int64                      `json:"full_amount"`
+	Extra      map[string]json.RawMessage `json:"-"`
+}
+
+func (v BillingOverduePayResponsePromotionVariant0) MarshalJSON() ([]byte, error) {
+	type plain BillingOverduePayResponsePromotionVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *BillingOverduePayResponsePromotionVariant0) UnmarshalJSON(b []byte) error {
+	type plain BillingOverduePayResponsePromotionVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"code", "amount", "full_amount"})
+}
+
 type BillingOverduePayResponse struct {
 	Object         string                     `json:"object"`
 	ID             any                        `json:"id"`
@@ -8494,6 +9329,7 @@ type BillingOverduePayResponse struct {
 	Credits        any                        `json:"credits"`
 	BonusCredits   any                        `json:"bonus_credits"`
 	Scheduled      bool                       `json:"scheduled"`
+	Promotion      any                        `json:"promotion"`
 	Extra          map[string]json.RawMessage `json:"-"`
 }
 
@@ -8503,10 +9339,10 @@ func (v BillingOverduePayResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingOverduePayResponse) UnmarshalJSON(b []byte) error {
 	type plain BillingOverduePayResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "kind", "status", "payment_page_url", "credits", "bonus_credits", "scheduled"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "kind", "status", "payment_page_url", "credits", "bonus_credits", "scheduled", "promotion"})
 }
 
-type BillingPaymentMethodsDefaultResponseOverdueInvoicesItem struct {
+type BillingPaymentMethodsDefaultResponseResultVariant0OverdueInvoicesItem struct {
 	Number   any                        `json:"number"`
 	Amount   int64                      `json:"amount"`
 	Currency string                     `json:"currency"`
@@ -8514,20 +9350,42 @@ type BillingPaymentMethodsDefaultResponseOverdueInvoicesItem struct {
 	Extra    map[string]json.RawMessage `json:"-"`
 }
 
-func (v BillingPaymentMethodsDefaultResponseOverdueInvoicesItem) MarshalJSON() ([]byte, error) {
-	type plain BillingPaymentMethodsDefaultResponseOverdueInvoicesItem
+func (v BillingPaymentMethodsDefaultResponseResultVariant0OverdueInvoicesItem) MarshalJSON() ([]byte, error) {
+	type plain BillingPaymentMethodsDefaultResponseResultVariant0OverdueInvoicesItem
 	return marshalExtras(plain(v), v.Extra)
 }
-func (v *BillingPaymentMethodsDefaultResponseOverdueInvoicesItem) UnmarshalJSON(b []byte) error {
-	type plain BillingPaymentMethodsDefaultResponseOverdueInvoicesItem
+func (v *BillingPaymentMethodsDefaultResponseResultVariant0OverdueInvoicesItem) UnmarshalJSON(b []byte) error {
+	type plain BillingPaymentMethodsDefaultResponseResultVariant0OverdueInvoicesItem
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"number", "amount", "currency", "status"})
 }
 
+type BillingPaymentMethodsDefaultResponseResultVariant0 struct {
+	Object          string                                                                  `json:"object"`
+	Status          string                                                                  `json:"status"`
+	OverdueInvoices []BillingPaymentMethodsDefaultResponseResultVariant0OverdueInvoicesItem `json:"overdue_invoices"`
+	Extra           map[string]json.RawMessage                                              `json:"-"`
+}
+
+func (v BillingPaymentMethodsDefaultResponseResultVariant0) MarshalJSON() ([]byte, error) {
+	type plain BillingPaymentMethodsDefaultResponseResultVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *BillingPaymentMethodsDefaultResponseResultVariant0) UnmarshalJSON(b []byte) error {
+	type plain BillingPaymentMethodsDefaultResponseResultVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "status", "overdue_invoices"})
+}
+
 type BillingPaymentMethodsDefaultResponse struct {
-	Object          string                                                    `json:"object"`
-	Status          string                                                    `json:"status"`
-	OverdueInvoices []BillingPaymentMethodsDefaultResponseOverdueInvoicesItem `json:"overdue_invoices"`
-	Extra           map[string]json.RawMessage                                `json:"-"`
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Action      string                     `json:"action"`
+	Summary     string                     `json:"summary"`
+	Status      string                     `json:"status"`
+	ApprovalURL any                        `json:"approval_url"`
+	ExpiresAt   any                        `json:"expires_at"`
+	CompletedAt any                        `json:"completed_at"`
+	Result      any                        `json:"result"`
+	Extra       map[string]json.RawMessage `json:"-"`
 }
 
 func (v BillingPaymentMethodsDefaultResponse) MarshalJSON() ([]byte, error) {
@@ -8536,7 +9394,7 @@ func (v BillingPaymentMethodsDefaultResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingPaymentMethodsDefaultResponse) UnmarshalJSON(b []byte) error {
 	type plain BillingPaymentMethodsDefaultResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "status", "overdue_invoices"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "action", "summary", "status", "approval_url", "expires_at", "completed_at", "result"})
 }
 
 type BillingPaymentMethodsMoveInput struct {
@@ -8553,7 +9411,7 @@ func (v *BillingPaymentMethodsMoveInput) UnmarshalJSON(b []byte) error {
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"direction"})
 }
 
-type BillingPaymentMethodsMoveResponseOverdueInvoicesItem struct {
+type BillingPaymentMethodsMoveResponseResultVariant0OverdueInvoicesItem struct {
 	Number   any                        `json:"number"`
 	Amount   int64                      `json:"amount"`
 	Currency string                     `json:"currency"`
@@ -8561,20 +9419,42 @@ type BillingPaymentMethodsMoveResponseOverdueInvoicesItem struct {
 	Extra    map[string]json.RawMessage `json:"-"`
 }
 
-func (v BillingPaymentMethodsMoveResponseOverdueInvoicesItem) MarshalJSON() ([]byte, error) {
-	type plain BillingPaymentMethodsMoveResponseOverdueInvoicesItem
+func (v BillingPaymentMethodsMoveResponseResultVariant0OverdueInvoicesItem) MarshalJSON() ([]byte, error) {
+	type plain BillingPaymentMethodsMoveResponseResultVariant0OverdueInvoicesItem
 	return marshalExtras(plain(v), v.Extra)
 }
-func (v *BillingPaymentMethodsMoveResponseOverdueInvoicesItem) UnmarshalJSON(b []byte) error {
-	type plain BillingPaymentMethodsMoveResponseOverdueInvoicesItem
+func (v *BillingPaymentMethodsMoveResponseResultVariant0OverdueInvoicesItem) UnmarshalJSON(b []byte) error {
+	type plain BillingPaymentMethodsMoveResponseResultVariant0OverdueInvoicesItem
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"number", "amount", "currency", "status"})
 }
 
+type BillingPaymentMethodsMoveResponseResultVariant0 struct {
+	Object          string                                                               `json:"object"`
+	Status          string                                                               `json:"status"`
+	OverdueInvoices []BillingPaymentMethodsMoveResponseResultVariant0OverdueInvoicesItem `json:"overdue_invoices"`
+	Extra           map[string]json.RawMessage                                           `json:"-"`
+}
+
+func (v BillingPaymentMethodsMoveResponseResultVariant0) MarshalJSON() ([]byte, error) {
+	type plain BillingPaymentMethodsMoveResponseResultVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *BillingPaymentMethodsMoveResponseResultVariant0) UnmarshalJSON(b []byte) error {
+	type plain BillingPaymentMethodsMoveResponseResultVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "status", "overdue_invoices"})
+}
+
 type BillingPaymentMethodsMoveResponse struct {
-	Object          string                                                 `json:"object"`
-	Status          string                                                 `json:"status"`
-	OverdueInvoices []BillingPaymentMethodsMoveResponseOverdueInvoicesItem `json:"overdue_invoices"`
-	Extra           map[string]json.RawMessage                             `json:"-"`
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Action      string                     `json:"action"`
+	Summary     string                     `json:"summary"`
+	Status      string                     `json:"status"`
+	ApprovalURL any                        `json:"approval_url"`
+	ExpiresAt   any                        `json:"expires_at"`
+	CompletedAt any                        `json:"completed_at"`
+	Result      any                        `json:"result"`
+	Extra       map[string]json.RawMessage `json:"-"`
 }
 
 func (v BillingPaymentMethodsMoveResponse) MarshalJSON() ([]byte, error) {
@@ -8583,10 +9463,10 @@ func (v BillingPaymentMethodsMoveResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingPaymentMethodsMoveResponse) UnmarshalJSON(b []byte) error {
 	type plain BillingPaymentMethodsMoveResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "status", "overdue_invoices"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "action", "summary", "status", "approval_url", "expires_at", "completed_at", "result"})
 }
 
-type BillingPaymentMethodsRemoveResponseOverdueInvoicesItem struct {
+type BillingPaymentMethodsRemoveResponseResultVariant0OverdueInvoicesItem struct {
 	Number   any                        `json:"number"`
 	Amount   int64                      `json:"amount"`
 	Currency string                     `json:"currency"`
@@ -8594,20 +9474,42 @@ type BillingPaymentMethodsRemoveResponseOverdueInvoicesItem struct {
 	Extra    map[string]json.RawMessage `json:"-"`
 }
 
-func (v BillingPaymentMethodsRemoveResponseOverdueInvoicesItem) MarshalJSON() ([]byte, error) {
-	type plain BillingPaymentMethodsRemoveResponseOverdueInvoicesItem
+func (v BillingPaymentMethodsRemoveResponseResultVariant0OverdueInvoicesItem) MarshalJSON() ([]byte, error) {
+	type plain BillingPaymentMethodsRemoveResponseResultVariant0OverdueInvoicesItem
 	return marshalExtras(plain(v), v.Extra)
 }
-func (v *BillingPaymentMethodsRemoveResponseOverdueInvoicesItem) UnmarshalJSON(b []byte) error {
-	type plain BillingPaymentMethodsRemoveResponseOverdueInvoicesItem
+func (v *BillingPaymentMethodsRemoveResponseResultVariant0OverdueInvoicesItem) UnmarshalJSON(b []byte) error {
+	type plain BillingPaymentMethodsRemoveResponseResultVariant0OverdueInvoicesItem
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"number", "amount", "currency", "status"})
 }
 
+type BillingPaymentMethodsRemoveResponseResultVariant0 struct {
+	Object          string                                                                 `json:"object"`
+	Status          string                                                                 `json:"status"`
+	OverdueInvoices []BillingPaymentMethodsRemoveResponseResultVariant0OverdueInvoicesItem `json:"overdue_invoices"`
+	Extra           map[string]json.RawMessage                                             `json:"-"`
+}
+
+func (v BillingPaymentMethodsRemoveResponseResultVariant0) MarshalJSON() ([]byte, error) {
+	type plain BillingPaymentMethodsRemoveResponseResultVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *BillingPaymentMethodsRemoveResponseResultVariant0) UnmarshalJSON(b []byte) error {
+	type plain BillingPaymentMethodsRemoveResponseResultVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "status", "overdue_invoices"})
+}
+
 type BillingPaymentMethodsRemoveResponse struct {
-	Object          string                                                   `json:"object"`
-	Status          string                                                   `json:"status"`
-	OverdueInvoices []BillingPaymentMethodsRemoveResponseOverdueInvoicesItem `json:"overdue_invoices"`
-	Extra           map[string]json.RawMessage                               `json:"-"`
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Action      string                     `json:"action"`
+	Summary     string                     `json:"summary"`
+	Status      string                     `json:"status"`
+	ApprovalURL any                        `json:"approval_url"`
+	ExpiresAt   any                        `json:"expires_at"`
+	CompletedAt any                        `json:"completed_at"`
+	Result      any                        `json:"result"`
+	Extra       map[string]json.RawMessage `json:"-"`
 }
 
 func (v BillingPaymentMethodsRemoveResponse) MarshalJSON() ([]byte, error) {
@@ -8616,7 +9518,7 @@ func (v BillingPaymentMethodsRemoveResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingPaymentMethodsRemoveResponse) UnmarshalJSON(b []byte) error {
 	type plain BillingPaymentMethodsRemoveResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "status", "overdue_invoices"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "action", "summary", "status", "approval_url", "expires_at", "completed_at", "result"})
 }
 
 type BillingCodesRedeemInput struct {
@@ -8633,11 +9535,33 @@ func (v *BillingCodesRedeemInput) UnmarshalJSON(b []byte) error {
 	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"code"})
 }
 
-type BillingCodesRedeemResponse struct {
+type BillingCodesRedeemResponseResultVariant0 struct {
 	Object string                     `json:"object"`
 	Status string                     `json:"status"`
 	Plan   any                        `json:"plan"`
 	Extra  map[string]json.RawMessage `json:"-"`
+}
+
+func (v BillingCodesRedeemResponseResultVariant0) MarshalJSON() ([]byte, error) {
+	type plain BillingCodesRedeemResponseResultVariant0
+	return marshalExtras(plain(v), v.Extra)
+}
+func (v *BillingCodesRedeemResponseResultVariant0) UnmarshalJSON(b []byte) error {
+	type plain BillingCodesRedeemResponseResultVariant0
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "status", "plan"})
+}
+
+type BillingCodesRedeemResponse struct {
+	Object      string                     `json:"object"`
+	ID          string                     `json:"id"`
+	Action      string                     `json:"action"`
+	Summary     string                     `json:"summary"`
+	Status      string                     `json:"status"`
+	ApprovalURL any                        `json:"approval_url"`
+	ExpiresAt   any                        `json:"expires_at"`
+	CompletedAt any                        `json:"completed_at"`
+	Result      any                        `json:"result"`
+	Extra       map[string]json.RawMessage `json:"-"`
 }
 
 func (v BillingCodesRedeemResponse) MarshalJSON() ([]byte, error) {
@@ -8646,7 +9570,7 @@ func (v BillingCodesRedeemResponse) MarshalJSON() ([]byte, error) {
 }
 func (v *BillingCodesRedeemResponse) UnmarshalJSON(b []byte) error {
 	type plain BillingCodesRedeemResponse
-	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "status", "plan"})
+	return unmarshalExtras(b, (*plain)(v), &v.Extra, []string{"object", "id", "action", "summary", "status", "approval_url", "expires_at", "completed_at", "result"})
 }
 
 type BillingApprovalLinksCreateInput struct {
@@ -9495,7 +10419,7 @@ func (c *Client) MachineClients(ctx context.Context, input MachineClientsListInp
 	return result, err
 }
 
-// CreateMachineClient calls POST /v1/machine-clients. Create a machine client. Its secret is shown once, in the response.
+// CreateMachineClient calls POST /v1/machine-clients. Create a machine client. Its secret is returned once, in the first read after it's approved.
 func (c *Client) CreateMachineClient(ctx context.Context, input MachineClientsCreateInput, options *CallOptions) (MachineClientsCreateResponse, error) {
 	var result MachineClientsCreateResponse
 	data, err := c.call(ctx, "machine-clients.create", input, options)
@@ -9506,7 +10430,7 @@ func (c *Client) CreateMachineClient(ctx context.Context, input MachineClientsCr
 	return result, err
 }
 
-// RotateMachineClientSecret calls POST /v1/machine-clients/{id}/rotate-secret. Rotate a machine client's secret. The old secret stops working at once, and the new one is shown once.
+// RotateMachineClientSecret calls POST /v1/machine-clients/{id}/rotate-secret. Rotate a machine client's secret. The old secret stops working at once, and the new one is returned once, in the first read after it's approved.
 func (c *Client) RotateMachineClientSecret(ctx context.Context, input map[string]any, options *CallOptions) (MachineClientsRotateSecretResponse, error) {
 	var result MachineClientsRotateSecretResponse
 	data, err := c.call(ctx, "machine-clients.rotate_secret", input, options)
@@ -9620,6 +10544,17 @@ func (c *Client) ResendInvitation(ctx context.Context, input map[string]any, opt
 func (c *Client) CancelInvitation(ctx context.Context, input map[string]any, options *CallOptions) (InvitationsCancelResponse, error) {
 	var result InvitationsCancelResponse
 	data, err := c.call(ctx, "invitations.cancel", input, options)
+	if err != nil {
+		return result, err
+	}
+	err = json.Unmarshal(data, &result)
+	return result, err
+}
+
+// ApprovalRequest calls GET /v1/approval-requests/{id}. Read whether a person approved a request this connection made, declined it or let it expire, and what it returned.
+func (c *Client) ApprovalRequest(ctx context.Context, input map[string]any, options *CallOptions) (ApprovalRequestsGetResponse, error) {
+	var result ApprovalRequestsGetResponse
+	data, err := c.call(ctx, "approval-requests.get", input, options)
 	if err != nil {
 		return result, err
 	}

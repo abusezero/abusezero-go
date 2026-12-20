@@ -153,7 +153,7 @@ Within `v1`, responses can gain new fields and new values for codes and enums. T
 
 ## Credentials and public reads
 
-Use `AccessToken` and `Workspace` for OAuth. Management operations need an OAuth access token; an API key alone can't run them. The selected workspace and the approving member's permissions still apply.
+Use `AccessToken` and `Workspace` for OAuth. Management operations need an OAuth access token from a person's sign-in. An API key or a machine client alone can't run them, but a machine client can ask for [what a person approves](#actions-a-person-approves). The selected workspace and the approving member's permissions still apply.
 
 A client prints as `<AbuseZero>`, and `encoding/json` encodes it as `{}`, so its key or access token never shows in logs.
 
@@ -169,6 +169,36 @@ func ReadPricing(ctx context.Context) (abusezero.PublicPricingResponse, error) {
 	return public.Pricing(ctx, abusezero.PublicPricingInput{}, nil)
 }
 ```
+
+## Actions a person approves
+
+Payments, changes to members and some other actions wait until [a person approves them](https://docs.abusezero.com/docs/api-reference/approval-requests?utm_source=go&utm_medium=package#what-a-person-approves) in AbuseZero. The method returns an approval link: give it to the person, then read the result.
+
+```go
+func InviteSam(ctx context.Context, client *abusezero.Client) (string, error) {
+	asked, err := client.InviteMember(ctx,
+		abusezero.InvitationsCreateInput{Email: "sam@example.com", Role: "developer"},
+		&abusezero.CallOptions{IdempotencyKey: "invite-sam"})
+	if err != nil {
+		return "", err
+	}
+	fmt.Println("Review and approve:", asked.ApprovalURL)
+	return asked.ID, nil
+}
+
+// Call this after the person decides.
+func InvitationApproved(ctx context.Context, client *abusezero.Client, id string) (bool, error) {
+	request, err := client.ApprovalRequest(ctx, nil, &abusezero.CallOptions{Path: map[string]any{"id": id}})
+	if err != nil {
+		return false, err
+	}
+	return request.Status == "completed", nil
+}
+```
+
+`Status` is `waiting`, `completed`, `declined` or `expired`, and `Result` holds what the action returns. `BuyCredits`, `RetryCreditPurchase`, `ConfirmPlanChange` and `PayOverdueInvoice` return a payment instead: give the workspace owner its `PaymentPageURL`, then read it with `GetPayment`.
+
+Use an `AccessToken`, from a person's sign-in or a machine client. A machine client can't ask for a workspace data export, and it can ask for payments and billing changes only if the workspace owner created it. `RequestDataDeletion` is different: it waits for approval only with a person's sign-in, and an API key or a machine client deletes right away.
 
 ## Verify webhooks
 
@@ -247,9 +277,28 @@ A canceled context returns `context.Canceled`, and `VerifyWebhook` returns a pla
 | `INVALID_RESPONSE` | AbuseZero's response couldn't be used. Retry with the same idempotency key before acting on the claim. |
 | `HTTP_ERROR` | AbuseZero answered with an HTTP error or a redirect that has no error code. Check `Status`. |
 
-## Upgrade to v0.3.0
+## Upgrade to v0.4.0
 
-Run `go get github.com/abusezero/abusezero-go@v0.3.0`.
+Run `go get github.com/abusezero/abusezero-go@v0.4.0`.
+
+Payments, billing changes, changes to who has access and a few data actions now wait for [a person to approve them](https://docs.abusezero.com/docs/api-reference/approval-requests?utm_source=go&utm_medium=package#what-a-person-approves) in AbuseZero. Nothing happens until they do. In v0.3.0, the methods in this list return `INVALID_RESPONSE`, so upgrade before you use them. They now return an approval request, with the link to open in `ApprovalURL`:
+
+- **Billing:** `ChangeCurrency`, `SetAutoReload`, `UpdateBillingDetails`, `SetDefaultPaymentMethod`, `MoveBackupPaymentMethod`, `RemovePaymentMethod`, `RedeemEnterprisePlanCode`, `UndoScheduledDowngrade` and `ResumeSubscription`.
+- **Access:** `InviteMember`, `UpdateMember`, `RemoveMember`, `CreateMachineClient` and `RotateMachineClientSecret`.
+- **Data:** `SetDataRetention` and `RequestWorkspaceExport`.
+
+Read the request with `ApprovalRequest`. Once its `Status` is `completed`, `Result` holds what the method returned before. A new machine client secret is there only the first time you read it.
+
+`BuyCredits`, `RetryCreditPurchase`, `ConfirmPlanChange` and `PayOverdueInvoice` still return a payment. Its `Status` is `requires_action` until the workspace owner pays at `PaymentPageURL`.
+
+- **Machine clients** can't hold `operations:management` anymore, and `CreateMachineClient` refuses it. They ask, and a person approves.
+- **Deleting a user's history** waits only with a person's sign-in, and `RequestDataDeletion` then returns an approval request too. With an API key or a machine client, nothing changes: it still happens right away.
+- **Promo codes:** `BuyCredits` takes `PromoCode`, and payments return `Promotion`.
+- **Removed:** the plan's `Description` in `PreviewEnterprisePlanCode`, and the `ANG` currency for a benefit's value.
+
+v0.3.0 is retracted, because the methods in that list fail against the current API. v0.1.0 and v0.2.0 stay retracted.
+
+## Upgrade to v0.3.0
 
 `SetAutoReload` takes `UsagePercent` in place of `Threshold`: auto-reload runs each time the workspace uses this percentage of its credits. Pass `75`, `80` or `90`, such as `abusezero.Some[any](80)`. Left out, it's `75` when you turn auto-reload on, and stays as set while it's on. `Usage` and `SetAutoReload` return `UsagePercent` in place of `Threshold`. See [auto-reload](https://docs.abusezero.com/docs/api-reference/billing?utm_source=go&utm_medium=package#set-up-or-change-auto-reload).
 

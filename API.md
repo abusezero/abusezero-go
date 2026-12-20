@@ -52,6 +52,7 @@ Pass input fields in the request object and path fields separately. Public metho
 | `InviteMember()` | `POST /v1/invitations` | — | Required | Authenticated |
 | `ResendInvitation()` | `POST /v1/invitations/{id}/resend` | id | Required | Authenticated |
 | `CancelInvitation()` | `POST /v1/invitations/{id}/cancel` | id | Required | Authenticated |
+| `ApprovalRequest()` | `GET /v1/approval-requests/{id}` | id | Optional | Authenticated |
 | `WorkspaceSettings()` | `GET /v1/workspace` | — | Optional | Authenticated |
 | `UpdateWorkspaceSettings()` | `PATCH /v1/workspace` | — | Required | Authenticated |
 | `UploadWorkspaceIcon()` | `PUT /v1/workspace/icon` | — | Required | Authenticated |
