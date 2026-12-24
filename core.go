@@ -755,7 +755,7 @@ func check(v any, s, root map[string]any, mode checkMode, field string) error {
 		required, _ := s["required"].([]any)
 		for _, r := range required {
 			if _, ok := m[r.(string)]; !ok {
-				// A response may lack a field this version expects, for example one the API renamed since.
+				// A response may lack a field this version expects.
 				if mode == responseMode {
 					continue
 				}
